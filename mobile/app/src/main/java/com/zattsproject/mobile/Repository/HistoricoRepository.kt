@@ -18,4 +18,15 @@ class HistoricoRepository {
             fim = fim
         )
     }
+
+    suspend fun buscarEstimativaMensal(
+        ano: Int,
+        mes: Int
+    ): Response<Double> {
+
+        return api.buscarEstimativaMensal(
+            ano = ano,
+            mes = mes
+        )
+    }
 }

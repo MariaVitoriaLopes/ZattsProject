@@ -108,6 +108,12 @@ interface ApiService {
         @Query("fim") fim: String
     ): Response<List<ConsumoDiario>>
 
+    @GET("api/consumos/estimativa-mensal")
+    suspend fun buscarEstimativaMensal(
+        @Query("ano") ano: Int,
+        @Query("mes") mes: Int
+    ): Response<Double>
+
     // NOTIFICAÇÕES
     @GET("notificacoes/api")
     suspend fun buscarNotificacoes(

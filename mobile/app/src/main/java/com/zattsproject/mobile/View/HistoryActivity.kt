@@ -21,6 +21,8 @@ import androidx.lifecycle.lifecycleScope
 import com.zattsproject.mobile.Model.ConsumoDiario
 import com.zattsproject.mobile.Repository.HistoricoRepository
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import java.text.SimpleDateFormat
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -31,7 +33,6 @@ class HistoryActivity : AppCompatActivity() {
         SEMANAL, MENSAL, COMPARATIVO
     }
 
-    private val cipMensal = 12.50
     private var corAplicada = ""
 
     private lateinit var txvTituloHistorico: TextView
@@ -71,6 +72,8 @@ class HistoryActivity : AppCompatActivity() {
     private val historicoRepository = HistoricoRepository()
 
     private var historicoDiario: List<ConsumoDiario> = emptyList()
+    private var requisicaoMensal = 0
+    private var requisicaoComparativo = 0
     private val laranja = android.graphics.Color.rgb(255, 88, 0)
 
     private val azulComparativo = android.graphics.Color.rgb(59, 29, 228)
@@ -102,16 +105,6 @@ class HistoryActivity : AppCompatActivity() {
         if (corAtual != corAplicada) {
             recreate()
         }
-    }
-
-    private fun calcularTotalMensalComCip(
-        dados: List<ConsumoDiario>
-    ): Double {
-        if (dados.isEmpty()) {
-            return 0.0
-        }
-
-        return dados.sumOf { it.reais } + cipMensal
     }
 
     private fun inicializarComponentes() {
@@ -474,10 +467,7 @@ class HistoryActivity : AppCompatActivity() {
             }
         val totalKwh =
             dadosMesAtual.sumOf { it.kwh }
-        val totalReais =
-            calcularTotalMensalComCip(dadosMesAtual)
-        val totalReaisMesAnterior =
-            calcularTotalMensalComCip(dadosMesAnterior)
+        // Os custos mensais vêm do mesmo endpoint utilizado pela Web.
         val quantidadeDias =
             fimMes.get(Calendar.DAY_OF_MONTH)
         val valoresGrafico =
@@ -555,12 +545,7 @@ class HistoryActivity : AppCompatActivity() {
         // Custo
         txvTituloIndicador2.text =
             "Custo estimado"
-        txvValorIndicador2.text =
-            String.format(
-                localePtBr,
-                "%.2f Reais",
-                totalReais
-            )
+        txvValorIndicador2.text = "Carregando..."
         txvDescricaoIndicador2.text =
             "Valor estimado no mês com base na tarifa"
         // Comparação
@@ -568,20 +553,10 @@ class HistoryActivity : AppCompatActivity() {
             "Valor total por mês"
         txvRotuloAtual.text =
             "Mês de $nomeMes"
-        txvValorAtual.text =
-            String.format(
-                localePtBr,
-                "R$ %.2f",
-                totalReais
-            )
+        txvValorAtual.text = "Carregando..."
         txvRotuloAnterior.text =
             "Mês de $nomeMesAnterior"
-        txvValorAnterior.text =
-            String.format(
-                localePtBr,
-                "R$ %.2f",
-                totalReaisMesAnterior
-            )
+        txvValorAnterior.text = "Carregando..."
         // Gráfico
         txvTituloGrafico.text =
             "Consumo de energia mensal"
@@ -601,6 +576,57 @@ class HistoryActivity : AppCompatActivity() {
             View.VISIBLE
         txvObservacaoGrafico.visibility =
             View.VISIBLE
+
+        val numeroRequisicao = ++requisicaoMensal
+        val anoAtual = inicioMes.get(Calendar.YEAR)
+        val mesAtual = inicioMes.get(Calendar.MONTH) + 1
+        val anoAnterior = inicioMesAnterior.get(Calendar.YEAR)
+        val mesAnterior = inicioMesAnterior.get(Calendar.MONTH) + 1
+
+        lifecycleScope.launch {
+            try {
+                val (estimativaAtual, estimativaAnterior) =
+                    kotlinx.coroutines.coroutineScope {
+                        val atualDeferred = async {
+                            historicoRepository.buscarEstimativaMensal(anoAtual, mesAtual)
+                        }
+                        val anteriorDeferred = async {
+                            historicoRepository.buscarEstimativaMensal(anoAnterior, mesAnterior)
+                        }
+                        val atualResponse = atualDeferred.await()
+                        val anteriorResponse = anteriorDeferred.await()
+
+                        if (!atualResponse.isSuccessful || !anteriorResponse.isSuccessful) {
+                            throw IllegalStateException(
+                                "Falha ao consultar estimativa mensal: " +
+                                        "HTTP ${atualResponse.code()} / ${anteriorResponse.code()}"
+                            )
+                        }
+
+                        Pair(
+                            atualResponse.body()
+                                ?: throw IllegalStateException("Estimativa atual vazia"),
+                            anteriorResponse.body()
+                                ?: throw IllegalStateException("Estimativa anterior vazia")
+                        )
+                    }
+
+                if (numeroRequisicao != requisicaoMensal || tipoAtual != TipoHistorico.MENSAL) {
+                    return@launch
+                }
+
+                txvValorIndicador2.text = String.format(localePtBr, "%.2f Reais", estimativaAtual)
+                txvValorAtual.text = String.format(localePtBr, "R$ %.2f", estimativaAtual)
+                txvValorAnterior.text = String.format(localePtBr, "R$ %.2f", estimativaAnterior)
+            } catch (e: Exception) {
+                Log.e("ZATTS_HISTORICO", "Erro ao consultar estimativa mensal", e)
+                if (numeroRequisicao == requisicaoMensal && tipoAtual == TipoHistorico.MENSAL) {
+                    txvValorIndicador2.text = "Indisponível"
+                    txvValorAtual.text = "Indisponível"
+                    txvValorAnterior.text = "Indisponível"
+                }
+            }
+        }
     }
 
     private fun mostrarComparativo() {
@@ -658,10 +684,7 @@ class HistoryActivity : AppCompatActivity() {
                 consumo.dia >= inicioAnteriorApi &&
                         consumo.dia <= fimAnteriorApi
             }
-        val totalReaisAtual =
-            calcularTotalMensalComCip(dadosMesAtual)
-        val totalReaisAnterior =
-            calcularTotalMensalComCip(dadosMesAnterior)
+        // Os custos dos dois meses são consultados no endpoint da Web.
         val diasMesAtual =
             fimMesAtual.get(Calendar.DAY_OF_MONTH)
         val diasMesAnterior =
@@ -796,20 +819,10 @@ class HistoryActivity : AppCompatActivity() {
             "Valor total por mês"
         txvRotuloAtual.text =
             "Mês de $nomeMesAtual"
-        txvValorAtual.text =
-            String.format(
-                localePtBr,
-                "R$ %.2f",
-                totalReaisAtual
-            )
+        txvValorAtual.text = "Carregando..."
         txvRotuloAnterior.text =
             "Mês de $nomeMesAnterior"
-        txvValorAnterior.text =
-            String.format(
-                localePtBr,
-                "R$ %.2f",
-                totalReaisAnterior
-            )
+        txvValorAnterior.text = "Carregando..."
         txvTituloGrafico.text =
             "Comparativo entre meses"
         txvDescricaoGrafico.text =
@@ -836,6 +849,52 @@ class HistoryActivity : AppCompatActivity() {
             View.VISIBLE
         txvObservacaoGrafico.visibility =
             View.VISIBLE
+
+        val numeroRequisicao = ++requisicaoComparativo
+        val mesAtual = inicioMesAtual.get(Calendar.MONTH) + 1
+        val mesAnterior = inicioMesAnterior.get(Calendar.MONTH) + 1
+
+        lifecycleScope.launch {
+            try {
+                val (estimativaAtual, estimativaAnterior) = coroutineScope {
+                    val atualDeferred = async {
+                        historicoRepository.buscarEstimativaMensal(anoAtual, mesAtual)
+                    }
+                    val anteriorDeferred = async {
+                        historicoRepository.buscarEstimativaMensal(anoAnterior, mesAnterior)
+                    }
+                    val atualResponse = atualDeferred.await()
+                    val anteriorResponse = anteriorDeferred.await()
+
+                    if (!atualResponse.isSuccessful || !anteriorResponse.isSuccessful) {
+                        throw IllegalStateException(
+                            "Falha ao consultar estimativas: " +
+                                    "HTTP ${atualResponse.code()} / ${anteriorResponse.code()}"
+                        )
+                    }
+
+                    Pair(
+                        atualResponse.body()
+                            ?: throw IllegalStateException("Estimativa atual vazia"),
+                        anteriorResponse.body()
+                            ?: throw IllegalStateException("Estimativa anterior vazia")
+                    )
+                }
+
+                if (numeroRequisicao != requisicaoComparativo || tipoAtual != TipoHistorico.COMPARATIVO) {
+                    return@launch
+                }
+
+                txvValorAtual.text = String.format(localePtBr, "R$ %.2f", estimativaAtual)
+                txvValorAnterior.text = String.format(localePtBr, "R$ %.2f", estimativaAnterior)
+            } catch (e: Exception) {
+                Log.e("ZATTS_HISTORICO", "Erro ao consultar comparativo mensal", e)
+                if (numeroRequisicao == requisicaoComparativo && tipoAtual == TipoHistorico.COMPARATIVO) {
+                    txvValorAtual.text = "Indisponível"
+                    txvValorAnterior.text = "Indisponível"
+                }
+            }
+        }
     }
 
     private fun configurarLegenda(principal: String, secundaria: String?) {
@@ -868,7 +927,7 @@ class HistoryActivity : AppCompatActivity() {
                 this,
                 { _, ano, mes, dia ->
                     calendario.set(ano, mes, dia)
-                    atualizarTextoPeriodoSelecionado()
+                    atualizarTela(tipoAtual)
                 },
                 calendario.get(Calendar.YEAR),
                 calendario.get(Calendar.MONTH),
