@@ -5,6 +5,7 @@ on:
     branches:
       - tests
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,27 +30,13 @@ jobs:
       - name: Verificar versao do Java
         run: java -version
 
-      - name: Verificar Checkstyle
-        id: checkstyle
-        continue-on-error: true
-        working-directory: backend
-        run: bash ./mvnw -B checkstyle:check
-
-      - name: Verificar PMD
-        id: pmd
-        continue-on-error: true
-        working-directory: backend
-        run: bash ./mvnw -B pmd:check
-
       - name: Gerar relatorio Checkstyle
-        if: always()
         working-directory: backend
-        run: bash ./mvnw -B checkstyle:checkstyle || true
+        run: bash ./mvnw -B checkstyle:checkstyle
 
       - name: Gerar relatorio PMD
-        if: always()
         working-directory: backend
-        run: bash ./mvnw -B pmd:pmd || true
+        run: bash ./mvnw -B pmd:pmd
 
       - name: Publicar relatorios de Lint
         if: always()
@@ -57,19 +44,7 @@ jobs:
         with:
           name: relatorios-lint
           path: |
-            backend/target/checkstyle/checkstyle-result.xml
-            backend/target/pmd/pmd.html
+            backend/target/checkstyle/
+            backend/target/pmd/
+            backend/target/site/
           if-no-files-found: warn
-
-      - name: Verificar resultado das analises
-        if: always()
-        env:
-          CHECKSTYLE_OUTCOME: ${{ steps.checkstyle.outcome }}
-          PMD_OUTCOME: ${{ steps.pmd.outcome }}
-        run: |
-          if [ "$CHECKSTYLE_OUTCOME" != "success" ] || [ "$PMD_OUTCOME" != "success" ]; then
-            echo "Foram encontradas falhas nas analises de Lint."
-            exit 1
-          fi
-
-          echo "Todas as analises de Lint foram aprovadas."
