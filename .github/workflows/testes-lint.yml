@@ -1,0 +1,75 @@
+name: Testes de Lint
+
+on:
+  push:
+    branches:
+      - tests
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  testes-lint:
+    name: Analise estatica de codigo java springboot
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v6
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Verificar versao do Java
+        run: java -version
+
+      - name: Verificar Checkstyle
+        id: checkstyle
+        continue-on-error: true
+        working-directory: backend
+        run: bash ./mvnw -B checkstyle:check
+
+      - name: Verificar PMD
+        id: pmd
+        continue-on-error: true
+        working-directory: backend
+        run: bash ./mvnw -B pmd:check
+
+      - name: Gerar relatorio Checkstyle
+        if: always()
+        working-directory: backend
+        run: bash ./mvnw -B checkstyle:checkstyle || true
+
+      - name: Gerar relatorio PMD
+        if: always()
+        working-directory: backend
+        run: bash ./mvnw -B pmd:pmd || true
+
+      - name: Publicar relatorios de Lint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-lint
+          path: |
+            backend/target/checkstyle/checkstyle-result.xml
+            backend/target/pmd/pmd.html
+          if-no-files-found: warn
+
+      - name: Verificar resultado das analises
+        if: always()
+        env:
+          CHECKSTYLE_OUTCOME: ${{ steps.checkstyle.outcome }}
+          PMD_OUTCOME: ${{ steps.pmd.outcome }}
+        run: |
+          if [ "$CHECKSTYLE_OUTCOME" != "success" ] || [ "$PMD_OUTCOME" != "success" ]; then
+            echo "Foram encontradas falhas nas analises de Lint."
+            exit 1
+          fi
+
+          echo "Todas as analises de Lint foram aprovadas."

@@ -1,14 +1,12 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.util.List;
 import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
 import br.edu.fatec.zattsproject.backend.model.Notificacao;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
-import br.edu.fatec.zattsproject.backend.service.AlertaService;
-import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
-import br.edu.fatec.zattsproject.backend.service.ConsumoService;
-import br.edu.fatec.zattsproject.backend.service.MqttLeituraService;
-import br.edu.fatec.zattsproject.backend.service.NotificacaoService;
-import br.edu.fatec.zattsproject.backend.service.SessaoService;
+import br.edu.fatec.zattsproject.backend.service.*;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -18,14 +16,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.time.YearMonth;
-import java.time.ZoneId;
-import java.util.List;
-
 @Controller
 @RequiredArgsConstructor
 public class HomeController {
-
     private final ConfiguracaoService configuracaoService;
     private final AlertaService alertaService;
     private final ConsumoService consumoService;
@@ -62,9 +55,11 @@ public class HomeController {
         double valorContaAtualizado = consumoService.calcularEstimativaMes(usuarioId, mesAtual, totalMensal);
 
         dashboardData.setValorContaEstimadoMesReais(valorContaAtualizado);
-        if (dashboardData.getValorContaEstimadoReais() != null && !dashboardData.getValorContaEstimadoReais().isEmpty()) {
-            dashboardData.getValorContaEstimadoReais().get(dashboardData.getValorContaEstimadoReais().size() - 1)
-                    .setValor(valorContaAtualizado);
+        if (dashboardData.getValorContaEstimadoReais() != null &&
+            !dashboardData.getValorContaEstimadoReais().isEmpty()) {
+            dashboardData.getValorContaEstimadoReais()
+                         .get(dashboardData.getValorContaEstimadoReais().size() - 1)
+                         .setValor(valorContaAtualizado);
         }
 
         dashboardData.setConsumoTotalDiarioKwh(Math.round(totalDiario * 100000.0) / 100000.0);
@@ -104,10 +99,8 @@ public class HomeController {
     }
 
     @GetMapping("/notificacoes")
-    public String notificacoes(
-            @RequestParam(defaultValue = "0") int pagina,
-            Model model,
-            HttpSession session) {
+    public String notificacoes(@RequestParam(defaultValue = "0") int pagina, Model model,
+                               HttpSession session) {
         Usuario usuario = obterUsuarioLogado(session);
         if (usuario == null) {
             return "redirect:/login";

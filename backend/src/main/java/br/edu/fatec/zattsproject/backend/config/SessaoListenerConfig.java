@@ -7,19 +7,12 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class SessaoListenerConfig {
-
     @Bean
-    public ServletListenerRegistrationBean<SessaoHttpSessionListener>
-    sessaoHttpSessionListener(
+    public ServletListenerRegistrationBean<SessaoHttpSessionListener> sessaoHttpSessionListener(
             SessaoService sessaoService) {
 
-        SessaoHttpSessionListener listener =
-                new SessaoHttpSessionListener(
-                        sessaoService
-                );
+        SessaoHttpSessionListener listener = new SessaoHttpSessionListener(sessaoService);
 
-        return new ServletListenerRegistrationBean<>(
-                listener
-        );
+        return new ServletListenerRegistrationBean<>(listener);
     }
 }

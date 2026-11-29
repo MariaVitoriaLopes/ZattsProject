@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class MqttSubscriberService {
-
     private final MqttLeituraService mqttLeituraService;
 
     @ServiceActivator(inputChannel = "mqttInputChannel")

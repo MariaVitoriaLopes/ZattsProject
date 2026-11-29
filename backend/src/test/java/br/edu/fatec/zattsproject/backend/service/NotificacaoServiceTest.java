@@ -1,5 +1,9 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.util.List;
+import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
 import br.edu.fatec.zattsproject.backend.model.Notificacao;
 import br.edu.fatec.zattsproject.backend.repository.NotificacaoRepository;
@@ -7,39 +11,19 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
-import java.util.List;
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
 class NotificacaoServiceTest {
-
-    private final NotificacaoRepository repository =
-            mock(NotificacaoRepository.class);
-
-    private final ConfiguracaoService configuracaoService =
-            mock(ConfiguracaoService.class);
-
-    private final NotificacaoService service =
-            new NotificacaoService(repository, configuracaoService);
+    private final NotificacaoRepository repository = mock(NotificacaoRepository.class);
+    private final ConfiguracaoService configuracaoService = mock(ConfiguracaoService.class);
+    private final NotificacaoService service = new NotificacaoService(repository, configuracaoService);
 
     @Test
     void deveCriarNotificacaoSemConfiguracao() {
 
-        when(configuracaoService.buscarPorUsuario("usuario1"))
-                .thenReturn(null);
+        when(configuracaoService.buscarPorUsuario("usuario1")).thenReturn(null);
 
-        when(repository.save(any(Notificacao.class)))
-                .thenAnswer(invocation -> invocation.getArgument(0));
+        when(repository.save(any(Notificacao.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Notificacao resultado = service.criar(
-                "usuario1",
-                Notificacao.Categoria.ALERTA,
-                "Limite atingido",
-                "Consumo acima do limite",
-                "alerta1"
-        );
+        Notificacao resultado = service.criar("usuario1", Notificacao.Categoria.ALERTA, "Limite atingido", "Consumo acima do limite", "alerta1");
 
         assertNotNull(resultado);
         assertEquals("Limite atingido", resultado.getTitulo());
@@ -50,34 +34,21 @@ class NotificacaoServiceTest {
 
     @ParameterizedTest
     @EnumSource(Notificacao.Categoria.class)
-    void naoDeveCriarNotificacaoComCategoriaDesativada(
-            Notificacao.Categoria categoria) {
+    void naoDeveCriarNotificacaoComCategoriaDesativada(Notificacao.Categoria categoria) {
 
         Configuracao configuracao = mock(Configuracao.class);
 
         switch (categoria) {
-            case GERAIS ->
-                    when(configuracao.getNotifGerais()).thenReturn(false);
-            case CONTA ->
-                    when(configuracao.getNotifConta()).thenReturn(false);
-            case ALERTA ->
-                    when(configuracao.getNotifAlerta()).thenReturn(false);
-            case CONSUMO ->
-                    when(configuracao.getNotifConsumo()).thenReturn(false);
-            case META ->
-                    when(configuracao.getNotifMeta()).thenReturn(false);
+            case GERAIS -> when(configuracao.getNotifGerais()).thenReturn(false);
+            case CONTA -> when(configuracao.getNotifConta()).thenReturn(false);
+            case ALERTA -> when(configuracao.getNotifAlerta()).thenReturn(false);
+            case CONSUMO -> when(configuracao.getNotifConsumo()).thenReturn(false);
+            case META -> when(configuracao.getNotifMeta()).thenReturn(false);
         }
 
-        when(configuracaoService.buscarPorUsuario("usuario1"))
-                .thenReturn(configuracao);
+        when(configuracaoService.buscarPorUsuario("usuario1")).thenReturn(configuracao);
 
-        Notificacao resultado = service.criar(
-                "usuario1",
-                categoria,
-                "Teste",
-                "Mensagem de teste",
-                null
-        );
+        Notificacao resultado = service.criar("usuario1", categoria, "Teste", "Mensagem de teste", null);
 
         assertNull(resultado);
 
@@ -89,12 +60,9 @@ class NotificacaoServiceTest {
 
         Notificacao notificacao = mock(Notificacao.class);
 
-        when(repository.findByIdAndUsuarioId("notif1", "usuario1"))
-                .thenReturn(Optional.of(notificacao));
+        when(repository.findByIdAndUsuarioId("notif1", "usuario1")).thenReturn(Optional.of(notificacao));
 
-        assertTrue(
-                service.marcarComoLida("notif1", "usuario1")
-        );
+        assertTrue(service.marcarComoLida("notif1", "usuario1"));
 
         verify(notificacao).setLida(true);
         verify(repository).save(notificacao);
@@ -103,12 +71,9 @@ class NotificacaoServiceTest {
     @Test
     void naoDeveMarcarNotificacaoInexistente() {
 
-        when(repository.findByIdAndUsuarioId("notif1", "usuario1"))
-                .thenReturn(Optional.empty());
+        when(repository.findByIdAndUsuarioId("notif1", "usuario1")).thenReturn(Optional.empty());
 
-        assertFalse(
-                service.marcarComoLida("notif1", "usuario1")
-        );
+        assertFalse(service.marcarComoLida("notif1", "usuario1"));
 
         verify(repository, never()).save(any(Notificacao.class));
     }
@@ -119,11 +84,9 @@ class NotificacaoServiceTest {
         Notificacao primeira = mock(Notificacao.class);
         Notificacao segunda = mock(Notificacao.class);
 
-        List<Notificacao> notificacoes =
-                List.of(primeira, segunda);
+        List<Notificacao> notificacoes = List.of(primeira, segunda);
 
-        when(repository.findByUsuarioIdAndLidaFalse("usuario1"))
-                .thenReturn(notificacoes);
+        when(repository.findByUsuarioIdAndLidaFalse("usuario1")).thenReturn(notificacoes);
 
         service.marcarTodasComoLidas("usuario1");
 
@@ -135,13 +98,9 @@ class NotificacaoServiceTest {
     @Test
     void deveContarNotificacoesNaoLidas() {
 
-        when(repository.countByUsuarioIdAndLidaFalse("usuario1"))
-                .thenReturn(3L);
+        when(repository.countByUsuarioIdAndLidaFalse("usuario1")).thenReturn(3L);
 
-        assertEquals(
-                3L,
-                service.contarNaoLidas("usuario1")
-        );
+        assertEquals(3L, service.contarNaoLidas("usuario1"));
     }
 
     @Test

@@ -1,23 +1,17 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
 import br.edu.fatec.zattsproject.backend.model.Alerta;
 import br.edu.fatec.zattsproject.backend.repository.AlertaRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
 class AlertaServiceTest {
-
-    private final AlertaRepository repository =
-            mock(AlertaRepository.class);
-
-    private final AlertaService service =
-            new AlertaService(repository);
+    private final AlertaRepository repository = mock(AlertaRepository.class);
+    private final AlertaService service = new AlertaService(repository);
 
     private Alerta criarAlertaValido() {
 
@@ -35,10 +29,7 @@ class AlertaServiceTest {
     @Test
     void deveRejeitarAlertaNulo() {
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.CAMPOS_OBRIGATORIOS,
-                service.cadastrar(null)
-        );
+        assertEquals(AlertaService.ResultadoAlerta.CAMPOS_OBRIGATORIOS, service.cadastrar(null));
     }
 
     @Test
@@ -48,10 +39,7 @@ class AlertaServiceTest {
 
         when(alerta.getNome()).thenReturn("");
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.CAMPOS_OBRIGATORIOS,
-                service.cadastrar(alerta)
-        );
+        assertEquals(AlertaService.ResultadoAlerta.CAMPOS_OBRIGATORIOS, service.cadastrar(alerta));
     }
 
     @Test
@@ -62,10 +50,7 @@ class AlertaServiceTest {
         when(alerta.getValorLimite()).thenReturn(null);
         when(alerta.getPercentualLimite()).thenReturn(null);
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.LIMITE_INVALIDO,
-                service.cadastrar(alerta)
-        );
+        assertEquals(AlertaService.ResultadoAlerta.LIMITE_INVALIDO, service.cadastrar(alerta));
     }
 
     @ParameterizedTest
@@ -76,10 +61,7 @@ class AlertaServiceTest {
 
         when(alerta.getValorLimite()).thenReturn(limite);
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.LIMITE_INVALIDO,
-                service.cadastrar(alerta)
-        );
+        assertEquals(AlertaService.ResultadoAlerta.LIMITE_INVALIDO, service.cadastrar(alerta));
 
         verify(repository, never()).save(any(Alerta.class));
     }
@@ -89,10 +71,7 @@ class AlertaServiceTest {
 
         Alerta alerta = criarAlertaValido();
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.SUCESSO,
-                service.cadastrar(alerta)
-        );
+        assertEquals(AlertaService.ResultadoAlerta.SUCESSO, service.cadastrar(alerta));
 
         verify(repository).save(alerta);
     }
@@ -104,13 +83,9 @@ class AlertaServiceTest {
 
         when(alerta.getAtivo()).thenReturn(false);
 
-        when(repository.findByIdAndUsuarioId("alerta1", "usuario1"))
-                .thenReturn(Optional.of(alerta));
+        when(repository.findByIdAndUsuarioId("alerta1", "usuario1")).thenReturn(Optional.of(alerta));
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.SUCESSO,
-                service.ativar("alerta1", "usuario1", true)
-        );
+        assertEquals(AlertaService.ResultadoAlerta.SUCESSO, service.ativar("alerta1", "usuario1", true));
 
         verify(alerta).setAtivo(true);
         verify(alerta).setUltimoDisparoEm(null);
@@ -124,13 +99,9 @@ class AlertaServiceTest {
 
         when(alerta.getAtivo()).thenReturn(true);
 
-        when(repository.findByIdAndUsuarioId("alerta1", "usuario1"))
-                .thenReturn(Optional.of(alerta));
+        when(repository.findByIdAndUsuarioId("alerta1", "usuario1")).thenReturn(Optional.of(alerta));
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.SUCESSO,
-                service.ativar("alerta1", "usuario1", false)
-        );
+        assertEquals(AlertaService.ResultadoAlerta.SUCESSO, service.ativar("alerta1", "usuario1", false));
 
         verify(alerta).setAtivo(false);
         verify(repository).save(alerta);
@@ -141,13 +112,9 @@ class AlertaServiceTest {
 
         Alerta alerta = criarAlertaValido();
 
-        when(repository.findByIdAndUsuarioId("alerta1", "usuario1"))
-                .thenReturn(Optional.of(alerta));
+        when(repository.findByIdAndUsuarioId("alerta1", "usuario1")).thenReturn(Optional.of(alerta));
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.SUCESSO,
-                service.excluir("alerta1", "usuario1")
-        );
+        assertEquals(AlertaService.ResultadoAlerta.SUCESSO, service.excluir("alerta1", "usuario1"));
 
         verify(repository).delete(alerta);
     }
@@ -155,13 +122,9 @@ class AlertaServiceTest {
     @Test
     void naoDeveExcluirAlertaInexistente() {
 
-        when(repository.findByIdAndUsuarioId("alerta1", "usuario1"))
-                .thenReturn(Optional.empty());
+        when(repository.findByIdAndUsuarioId("alerta1", "usuario1")).thenReturn(Optional.empty());
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.NAO_ENCONTRADO,
-                service.excluir("alerta1", "usuario1")
-        );
+        assertEquals(AlertaService.ResultadoAlerta.NAO_ENCONTRADO, service.excluir("alerta1", "usuario1"));
 
         verify(repository, never()).delete(any(Alerta.class));
     }
@@ -169,16 +132,8 @@ class AlertaServiceTest {
     @Test
     void naoDeveAtualizarAlertaInexistente() {
 
-        when(repository.findByIdAndUsuarioId("alerta1", "usuario1"))
-                .thenReturn(Optional.empty());
+        when(repository.findByIdAndUsuarioId("alerta1", "usuario1")).thenReturn(Optional.empty());
 
-        assertEquals(
-                AlertaService.ResultadoAlerta.NAO_ENCONTRADO,
-                service.atualizar(
-                        "alerta1",
-                        "usuario1",
-                        criarAlertaValido()
-                )
-        );
+        assertEquals(AlertaService.ResultadoAlerta.NAO_ENCONTRADO, service.atualizar("alerta1", "usuario1", criarAlertaValido()));
     }
 }

@@ -14,7 +14,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @AllArgsConstructor
 @Document(collection = "configuracoes")
 public class Configuracao {
-
     @Id
     private String id;
     private String usuarioId;

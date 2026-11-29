@@ -1,30 +1,17 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
-
 @Service
 @RequiredArgsConstructor
 public class AjudaService {
-
+    private static final Map<String, String> ASSUNTOS = Map.of("conta", "Conta e acesso", "dispositivo", "Dispositivos", "consumo", "Consumo e leituras", "meta", "Metas e alertas", "sugestao", "Sugestão", "outro", "Outro");
     private final EmailService emailService;
 
-    private static final Map<String, String> ASSUNTOS = Map.of(
-            "conta", "Conta e acesso",
-            "dispositivo", "Dispositivos",
-            "consumo", "Consumo e leituras",
-            "meta", "Metas e alertas",
-            "sugestao", "Sugestão",
-            "outro", "Outro"
-    );
-
-    public ResultadoAjuda enviar(
-            Usuario usuario,
-            String assunto,
-            String mensagem) {
+    public ResultadoAjuda enviar(Usuario usuario, String assunto, String mensagem) {
 
         if (usuario == null) {
             return ResultadoAjuda.USUARIO_NAO_AUTENTICADO;
@@ -45,17 +32,11 @@ public class AjudaService {
         }
 
         String nomeUsuario =
-                usuario.getNome() == null || usuario.getNome().isBlank()
-                        ? "Não informado"
-                        : usuario.getNome().trim();
+                usuario.getNome() == null || usuario.getNome().isBlank() ? "Não informado" :
+                        usuario.getNome().trim();
 
         try {
-            emailService.enviarSuporte(
-                    nomeUsuario,
-                    usuario.getEmail(),
-                    ASSUNTOS.get(assunto),
-                    mensagemTratada
-            );
+            emailService.enviarSuporte(nomeUsuario, usuario.getEmail(), ASSUNTOS.get(assunto), mensagemTratada);
 
             return ResultadoAjuda.SUCESSO;
 
@@ -65,11 +46,6 @@ public class AjudaService {
     }
 
     public enum ResultadoAjuda {
-        SUCESSO,
-        USUARIO_NAO_AUTENTICADO,
-        ASSUNTO_INVALIDO,
-        MENSAGEM_OBRIGATORIA,
-        MENSAGEM_MUITO_LONGA,
-        ERRO_ENVIO
+        SUCESSO, USUARIO_NAO_AUTENTICADO, ASSUNTO_INVALIDO, MENSAGEM_OBRIGATORIA, MENSAGEM_MUITO_LONGA, ERRO_ENVIO
     }
 }

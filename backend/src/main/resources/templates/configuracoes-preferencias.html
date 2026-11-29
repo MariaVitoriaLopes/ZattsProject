@@ -4,8 +4,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Configurações</title>
 
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
@@ -13,8 +13,8 @@
     <link rel="stylesheet" th:href="@{/css/configuracoes.css}">
     <link rel="stylesheet" th:href="@{/css/preferencias.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
 </head>
@@ -28,30 +28,30 @@
     <h1 class="titulo-pagina">Configurações</h1>
 
     <div class="abas-config">
-        <a th:href="@{/configuracoes}" class="aba">
+        <a class="aba" th:href="@{/configuracoes}">
             <span class="material-symbols-outlined">person</span>
             <span class="aba-texto">Conta</span>
         </a>
 
-        <a th:href="@{/configuracoes/notificacoes}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/notificacoes}">
             <span class="material-symbols-outlined">notifications</span>
             <span class="aba-texto">Notificações</span>
         </a>
 
-        <a th:href="@{/configuracoes/preferencias}" class="aba ativa">
+        <a class="aba ativa" th:href="@{/configuracoes/preferencias}">
             <span class="material-symbols-outlined">tune</span>
             <span class="aba-texto">Preferências</span>
         </a>
 
-        <a th:href="@{/configuracoes/dispositivos}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/dispositivos}">
             <span class="material-symbols-outlined">devices</span>
             <span class="aba-texto">Dispositivos</span>
         </a>
-        <a th:href="@{/configuracoes/privacidade}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/privacidade}">
             <span class="material-symbols-outlined">shield</span>
             <span class="aba-texto">Privacidade e Dados</span>
         </a>
-        <a th:href="@{/configuracoes/ajuda}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/ajuda}">
             <span class="material-symbols-outlined">help</span>
             <span class="aba-texto">Ajuda e Suporte</span>
         </a>
@@ -76,7 +76,7 @@
                     <div class="grade-modo">
 
                         <label class="opcao-modo">
-                            <input type="radio" name="tema" value="automatico" checked>
+                            <input checked name="tema" type="radio" value="automatico">
                             <span class="marca-radio"></span>
                             <span class="material-symbols-outlined">brightness_auto</span>
                             <strong>Automático</strong>
@@ -84,7 +84,7 @@
                         </label>
 
                         <label class="opcao-modo">
-                            <input type="radio" name="tema" value="claro">
+                            <input name="tema" type="radio" value="claro">
                             <span class="marca-radio"></span>
                             <span class="material-symbols-outlined">light_mode</span>
                             <strong>Claro</strong>
@@ -92,7 +92,7 @@
                         </label>
 
                         <label class="opcao-modo">
-                            <input type="radio" name="tema" value="escuro">
+                            <input name="tema" type="radio" value="escuro">
                             <span class="marca-radio"></span>
                             <span class="material-symbols-outlined">dark_mode</span>
                             <strong>Escuro</strong>
@@ -108,40 +108,42 @@
                     <div class="grade-cores">
 
                         <label class="opcao-cor">
-                            <input type="radio" name="cor" value="padrao" checked>
+                            <input checked name="cor" type="radio" value="padrao">
                             <span class="bolinha-cor cor-padrao"></span>
                             <span>Padrão</span>
                         </label>
 
                         <label class="opcao-cor">
-                            <input type="radio" name="cor" value="laranja">
+                            <input name="cor" type="radio" value="laranja">
                             <span class="bolinha-cor cor-laranja"></span>
                             <span>Laranja</span>
                         </label>
 
                         <label class="opcao-cor">
-                            <input type="radio" name="cor" value="vermelho">
+                            <input name="cor" type="radio" value="vermelho">
                             <span class="bolinha-cor cor-vermelho"></span>
                             <span>Vermelho</span>
                         </label>
 
                         <label class="opcao-cor">
-                            <input type="radio" name="cor" value="azul">
+                            <input name="cor" type="radio" value="azul">
                             <span class="bolinha-cor cor-azul"></span>
                             <span>Azul</span>
                         </label>
 
                         <label class="opcao-cor">
-                            <input type="radio" name="cor" value="roxo">
+                            <input name="cor" type="radio" value="roxo">
                             <span class="bolinha-cor cor-roxo"></span>
                             <span>Roxo</span>
                         </label>
 
                         <label class="opcao-cor">
-                            <input type="radio" name="cor" value="outra">
+                            <input name="cor" type="radio" value="outra">
                             <span class="bolinha-cor cor-outra" id="bolinhaOutra"></span>
                             <span>Outra</span>
-                            <input type="color" id="corPersonalizada" class="cor-personalizada-input" value="#E6FB1A" aria-label="Escolher cor personalizada">
+                            <input aria-label="Escolher cor personalizada" class="cor-personalizada-input"
+                                   id="corPersonalizada" type="color"
+                                   value="#E6FB1A">
                         </label>
 
                     </div>
@@ -166,7 +168,7 @@
 
                     <div class="campo-input select-idioma">
                         <select id="idioma" name="idioma">
-                            <option value="pt-BR" selected>Português (Br)</option>
+                            <option selected value="pt-BR">Português (Br)</option>
                             <option value="en">English</option>
                             <option value="es">Español</option>
                         </select>

@@ -4,16 +4,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Configurações</title>
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/configuracoes.css}">
     <link rel="stylesheet" th:href="@{/css/configuracoes-notificacoes.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 
@@ -26,30 +26,30 @@
     <h1 class="titulo-pagina">Configurações</h1>
 
     <div class="abas-config">
-        <a th:href="@{/configuracoes}" class="aba">
+        <a class="aba" th:href="@{/configuracoes}">
             <span class="material-symbols-outlined">person</span>
             <span class="aba-texto">Conta</span>
         </a>
 
-        <a th:href="@{/configuracoes/notificacoes}" class="aba ativa">
+        <a class="aba ativa" th:href="@{/configuracoes/notificacoes}">
             <span class="material-symbols-outlined">notifications</span>
             <span class="aba-texto">Notificações</span>
         </a>
 
-        <a th:href="@{/configuracoes/preferencias}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/preferencias}">
             <span class="material-symbols-outlined">tune</span>
             <span class="aba-texto">Preferências</span>
         </a>
 
-        <a th:href="@{/configuracoes/dispositivos}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/dispositivos}">
             <span class="material-symbols-outlined">devices</span>
             <span class="aba-texto">Dispositivos</span>
         </a>
-        <a th:href="@{/configuracoes/privacidade}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/privacidade}">
             <span class="material-symbols-outlined">shield</span>
             <span class="aba-texto">Privacidade e Dados</span>
         </a>
-        <a th:href="@{/configuracoes/ajuda}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/ajuda}">
             <span class="material-symbols-outlined">help</span>
             <span class="aba-texto">Ajuda e Suporte</span>
         </a>
@@ -62,7 +62,7 @@
 
             <label class="cfg-notif-todas">
                 <span>Desativar todas</span>
-                <input type="checkbox" class="interruptor" id="cfgNotifTodas">
+                <input class="interruptor" id="cfgNotifTodas" type="checkbox">
             </label>
         </aside>
 
@@ -73,25 +73,34 @@
                 <section class="cfg-notif-secao">
                     <div class="cfg-notif-texto">
                         <h3>Notificações Gerais</h3>
-                        <p>Receba comunicados sobre atualizações da plataforma, termos de uso, política de privacidade, novidades e suporte.</p>
+                        <p>Receba comunicados sobre atualizações da plataforma, termos de uso, política de privacidade,
+                            novidades e suporte.</p>
                     </div>
-                    <input type="checkbox" class="interruptor" name="notifGerais" aria-label="Notificações Gerais" th:checked="${configuracao.notifGerais}">
+                    <input aria-label="Notificações Gerais" class="interruptor" name="notifGerais"
+                           th:checked="${configuracao.notifGerais}"
+                           type="checkbox">
                 </section>
 
                 <section class="cfg-notif-secao">
                     <div class="cfg-notif-texto">
                         <h3>Notificações de Conta</h3>
-                        <p>Seja informado sempre que houver alterações no seu perfil, atualização de senha, exclusão da conta ou conexão de um novo dispositivo.</p>
+                        <p>Seja informado sempre que houver alterações no seu perfil, atualização de senha, exclusão da
+                            conta ou conexão de um novo dispositivo.</p>
                     </div>
-                    <input type="checkbox" class="interruptor" name="notifConta" aria-label="Notificações de Conta" th:checked="${configuracao.notifConta}">
+                    <input aria-label="Notificações de Conta" class="interruptor" name="notifConta"
+                           th:checked="${configuracao.notifConta}"
+                           type="checkbox">
                 </section>
 
                 <section class="cfg-notif-secao">
                     <div class="cfg-notif-texto">
                         <h3>Notificações de Alerta</h3>
-                        <p>Receba lembretes para consultar seu consumo, acompanhar suas metas e manter suas configurações em dia.</p>
+                        <p>Receba lembretes para consultar seu consumo, acompanhar suas metas e manter suas
+                            configurações em dia.</p>
                     </div>
-                    <input type="checkbox" class="interruptor" name="notifAlerta" aria-label="Notificações de Alerta" th:checked="${configuracao.notifAlerta}">
+                    <input aria-label="Notificações de Alerta" class="interruptor" name="notifAlerta"
+                           th:checked="${configuracao.notifAlerta}"
+                           type="checkbox">
                 </section>
 
             </div>
@@ -101,17 +110,23 @@
                 <section class="cfg-notif-secao">
                     <div class="cfg-notif-texto">
                         <h3>Notificações de Consumo</h3>
-                        <p>Receba atualizações sobre o consumo de energia da sua residência e acompanhe as informações registradas pelo dispositivo de monitoramento.</p>
+                        <p>Receba atualizações sobre o consumo de energia da sua residência e acompanhe as informações
+                            registradas pelo dispositivo de monitoramento.</p>
                     </div>
-                    <input type="checkbox" class="interruptor" name="notifConsumo" aria-label="Notificações de Consumo" th:checked="${configuracao.notifConsumo}">
+                    <input aria-label="Notificações de Consumo" class="interruptor" name="notifConsumo"
+                           th:checked="${configuracao.notifConsumo}"
+                           type="checkbox">
                 </section>
 
                 <section class="cfg-notif-secao">
                     <div class="cfg-notif-texto">
                         <h3>Notificações de Meta</h3>
-                        <p>Saiba quando atingir os percentuais definidos para suas metas de consumo e acompanhe seu progresso.</p>
+                        <p>Saiba quando atingir os percentuais definidos para suas metas de consumo e acompanhe seu
+                            progresso.</p>
                     </div>
-                    <input type="checkbox" class="interruptor" name="notifMeta" aria-label="Notificações de Meta" th:checked="${configuracao.notifMeta}">
+                    <input aria-label="Notificações de Meta" class="interruptor" name="notifMeta"
+                           th:checked="${configuracao.notifMeta}"
+                           type="checkbox">
                 </section>
 
             </div>

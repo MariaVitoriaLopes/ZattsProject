@@ -1,5 +1,13 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import br.edu.fatec.zattsproject.backend.dto.SessaoDTO;
 import br.edu.fatec.zattsproject.backend.model.Sessao;
 import br.edu.fatec.zattsproject.backend.repository.SessaoRepository;
@@ -10,87 +18,48 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.index.Index;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class SessaoService {
-
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm", Locale.forLanguageTag("pt-BR"));
     private final SessaoRepository repository;
     private final MongoTemplate mongoTemplate;
-
-    private static final DateTimeFormatter FORMATO_DATA =
-            DateTimeFormatter.ofPattern(
-                    "dd/MM/yyyy 'às' HH:mm",
-                    Locale.forLanguageTag("pt-BR")
-            );
 
     @PostConstruct
     public void garantirIndiceSessionId() {
         try {
-            mongoTemplate
-                    .indexOps(Sessao.class)
-                    .createIndex(
-                            new Index()
-                                    .on("sessionId", Sort.Direction.ASC)
-                                    .unique()
-                    );
+            mongoTemplate.indexOps(Sessao.class)
+                         .createIndex(new Index().on("sessionId", Sort.Direction.ASC).unique());
         } catch (Exception e) {
             // Log preventivo para evitar travamento do contexto Spring caso o índice já exista
+            Logger.getLogger(SessaoService.class.getName()).log(Level.WARNING, "Logger: ", e);
         }
     }
 
-    public Sessao registrarWeb(
-            String usuarioId,
-            String sessionId,
-            String userAgent) {
+    public Sessao registrarWeb(String usuarioId, String sessionId, String userAgent) {
 
         String nome = montarNomeWeb(userAgent);
 
-        return registrar(
-                usuarioId,
-                sessionId,
-                nome,
-                Sessao.Tipo.WEB
-        );
+        return registrar(usuarioId, sessionId, nome, Sessao.Tipo.WEB);
     }
 
-    public Sessao registrarAndroid(
-            String usuarioId,
-            String sessionId,
-            String nomeDispositivo) {
+    public Sessao registrarAndroid(String usuarioId, String sessionId, String nomeDispositivo) {
 
-        String nome = (nomeDispositivo == null || nomeDispositivo.isBlank())
-                ? "Android"
-                : nomeDispositivo.trim();
+        String nome = (nomeDispositivo == null || nomeDispositivo.isBlank()) ? "Android" :
+                nomeDispositivo.trim();
 
-        return registrar(
-                usuarioId,
-                sessionId,
-                nome,
-                Sessao.Tipo.ANDROID
-        );
+        return registrar(usuarioId, sessionId, nome, Sessao.Tipo.ANDROID);
     }
 
-    private Sessao registrar(
-            String usuarioId,
-            String sessionId,
-            String nome,
-            Sessao.Tipo tipo) {
+    private Sessao registrar(String usuarioId, String sessionId, String nome, Sessao.Tipo tipo) {
 
         LocalDateTime agora = LocalDateTime.now();
 
-        Sessao sessao = repository.findBySessionId(sessionId)
-                .orElseGet(() -> {
-                    Sessao nova = new Sessao();
-                    nova.setCriadoEm(agora);
-                    return nova;
-                });
+        Sessao sessao = repository.findBySessionId(sessionId).orElseGet(() -> {
+            Sessao nova = new Sessao();
+            nova.setCriadoEm(agora);
+            return nova;
+        });
 
         sessao.setUsuarioId(usuarioId);
         sessao.setSessionId(sessionId);
@@ -107,9 +76,7 @@ public class SessaoService {
         return repository.save(sessao);
     }
 
-    public boolean validarEAtualizar(
-            String sessionId,
-            String usuarioId) {
+    public boolean validarEAtualizar(String sessionId, String usuarioId) {
 
         Optional<Sessao> sessaoOpt = repository.findBySessionId(sessionId);
 
@@ -141,8 +108,7 @@ public class SessaoService {
         if (sessionId == null || sessionId.isBlank()) {
             return;
         }
-        repository.findBySessionId(sessionId)
-                .ifPresent(repository::delete);
+        repository.findBySessionId(sessionId).ifPresent(repository::delete);
     }
 
     public void desativar(Sessao sessao) {
@@ -152,36 +118,21 @@ public class SessaoService {
         repository.delete(sessao);
     }
 
-    public List<SessaoDTO> listarAtivasParaTela(
-            String usuarioId,
-            String sessionIdAtual) {
+    public List<SessaoDTO> listarAtivasParaTela(String usuarioId, String sessionIdAtual) {
 
-        return repository
-                .findByUsuarioIdAndAtivaTrueOrderByCriadoEmDesc(usuarioId)
-                .stream()
-                .map(sessao -> {
-                    boolean atual = Objects.equals(
-                            sessao.getSessionId(),
-                            sessionIdAtual
-                    );
+        return repository.findByUsuarioIdAndAtivaTrueOrderByCriadoEmDesc(usuarioId).stream()
+                         .map(sessao -> {
+                             boolean atual = Objects.equals(sessao.getSessionId(), sessionIdAtual);
 
-                    String conectadoEm = sessao.getCriadoEm() == null
-                            ? "Horário de conexão não disponível"
-                            : "Conectado em " + sessao.getCriadoEm().format(FORMATO_DATA);
+                             String conectadoEm = sessao.getCriadoEm() == null ?
+                                     "Horário de conexão não disponível" :
+                                     "Conectado em " + sessao.getCriadoEm().format(FORMATO_DATA);
 
-                    String tipo = sessao.getTipo() == null
-                            ? Sessao.Tipo.WEB.name()
-                            : sessao.getTipo().name();
+                             String tipo = sessao.getTipo() == null ? Sessao.Tipo.WEB.name() :
+                                     sessao.getTipo().name();
 
-                    return new SessaoDTO(
-                            sessao.getId(),
-                            sessao.getNome(),
-                            tipo,
-                            conectadoEm,
-                            atual
-                    );
-                })
-                .toList();
+                             return new SessaoDTO(sessao.getId(), sessao.getNome(), tipo, conectadoEm, atual);
+                         }).toList();
     }
 
     public void excluirPorUsuario(String usuarioId) {

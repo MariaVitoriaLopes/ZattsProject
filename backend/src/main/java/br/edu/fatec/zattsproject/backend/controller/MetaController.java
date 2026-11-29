@@ -1,6 +1,6 @@
-
 package br.edu.fatec.zattsproject.backend.controller;
 
+import java.math.BigDecimal;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
 import jakarta.servlet.http.HttpSession;
@@ -11,13 +11,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.math.BigDecimal;
-
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/metas")
 public class MetaController {
-
     private final ConfiguracaoService configuracaoService;
 
     // =====================================================
@@ -25,11 +22,9 @@ public class MetaController {
     // =====================================================
 
     @PostMapping("/criar")
-    public String criar(
-            @RequestParam("tipo") String tipoMeta,
-            @RequestParam("valor") String valorMeta,
-            HttpSession session,
-            RedirectAttributes atributos) {
+    public String criar(@RequestParam("tipo") String tipoMeta,
+                        @RequestParam("valor") String valorMeta,
+                        HttpSession session, RedirectAttributes atributos) {
 
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 
@@ -39,23 +34,13 @@ public class MetaController {
 
         try {
 
-            configuracaoService.criarMeta(
-                    usuario.getId(),
-                    tipoMeta,
-                    converterValor(valorMeta)
-            );
+            configuracaoService.criarMeta(usuario.getId(), tipoMeta, converterValor(valorMeta));
 
-            atributos.addFlashAttribute(
-                    "sucesso",
-                    "Meta criada com sucesso!"
-            );
+            atributos.addFlashAttribute("sucesso", "Meta criada com sucesso!");
 
         } catch (IllegalArgumentException | IllegalStateException e) {
 
-            atributos.addFlashAttribute(
-                    "erro",
-                    e.getMessage()
-            );
+            atributos.addFlashAttribute("erro", e.getMessage());
         }
 
         return "redirect:/home";
@@ -66,11 +51,9 @@ public class MetaController {
     // =====================================================
 
     @PostMapping("/editar")
-    public String editar(
-            @RequestParam("tipo") String tipoMeta,
-            @RequestParam("valor") String valorMeta,
-            HttpSession session,
-            RedirectAttributes atributos) {
+    public String editar(@RequestParam("tipo") String tipoMeta,
+                         @RequestParam("valor") String valorMeta,
+                         HttpSession session, RedirectAttributes atributos) {
 
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 
@@ -80,23 +63,13 @@ public class MetaController {
 
         try {
 
-            configuracaoService.editarMeta(
-                    usuario.getId(),
-                    tipoMeta,
-                    converterValor(valorMeta)
-            );
+            configuracaoService.editarMeta(usuario.getId(), tipoMeta, converterValor(valorMeta));
 
-            atributos.addFlashAttribute(
-                    "sucesso",
-                    "Meta atualizada com sucesso!"
-            );
+            atributos.addFlashAttribute("sucesso", "Meta atualizada com sucesso!");
 
         } catch (IllegalArgumentException | IllegalStateException e) {
 
-            atributos.addFlashAttribute(
-                    "erro",
-                    e.getMessage()
-            );
+            atributos.addFlashAttribute("erro", e.getMessage());
         }
 
         return "redirect:/home";
@@ -107,10 +80,8 @@ public class MetaController {
     // =====================================================
 
     @PostMapping("/excluir")
-    public String excluir(
-            @RequestParam String tipoMeta,
-            HttpSession session,
-            RedirectAttributes atributos) {
+    public String excluir(@RequestParam String tipoMeta, HttpSession session,
+                          RedirectAttributes atributos) {
 
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 
@@ -120,22 +91,13 @@ public class MetaController {
 
         try {
 
-            configuracaoService.excluirMeta(
-                    usuario.getId(),
-                    tipoMeta
-            );
+            configuracaoService.excluirMeta(usuario.getId(), tipoMeta);
 
-            atributos.addFlashAttribute(
-                    "sucesso",
-                    "Meta excluída com sucesso!"
-            );
+            atributos.addFlashAttribute("sucesso", "Meta excluída com sucesso!");
 
         } catch (IllegalArgumentException | IllegalStateException e) {
 
-            atributos.addFlashAttribute(
-                    "erro",
-                    e.getMessage()
-            );
+            atributos.addFlashAttribute("erro", e.getMessage());
         }
 
         return "redirect:/notificacoes?aba=metas";
@@ -147,23 +109,16 @@ public class MetaController {
 
     private BigDecimal converterValor(String valor) {
 
-        if (valor == null ||
-                !valor.trim().matches("\\d+([.,]\\d{1,2})?")) {
+        if (valor == null || !valor.trim().matches("\\d+([.,]\\d{1,2})?")) {
 
-            throw new IllegalArgumentException(
-                    "Informe um valor válido."
-            );
+            throw new IllegalArgumentException("Informe um valor válido.");
         }
 
-        BigDecimal convertido = new BigDecimal(
-                valor.trim().replace(",", ".")
-        );
+        BigDecimal convertido = new BigDecimal(valor.trim().replace(",", "."));
 
         if (convertido.signum() <= 0) {
 
-            throw new IllegalArgumentException(
-                    "A meta deve ser maior que zero."
-            );
+            throw new IllegalArgumentException("A meta deve ser maior que zero.");
         }
 
         return convertido;

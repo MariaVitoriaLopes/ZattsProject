@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
-<section th:fragment="meta"
-         class="dashboard-card card-meta-consumo">
+<section class="dashboard-card card-meta-consumo"
+         th:fragment="meta">
 
     <div class="card-header-dashboard">
 
@@ -12,10 +11,10 @@
             <p>Acompanhe a sua meta para economizar</p>
         </div>
 
-        <button class="btn-editar-meta"
-                type="button"
+        <button aria-label="Editar ou cadastrar meta"
+                class="btn-editar-meta"
                 onclick="abrirModalMeta()"
-                aria-label="Editar ou cadastrar meta">
+                type="button">
 
             <span class="material-symbols-outlined">edit</span>
 
@@ -84,13 +83,13 @@
      MODAL DE META
 ===================================================== -->
 
-    <div th:fragment="modalMeta"
-         id="modalMeta"
-         class="modal-meta"
-         role="dialog"
+    <div aria-labelledby="tituloModalMeta"
          aria-modal="true"
-         aria-labelledby="tituloModalMeta"
-         hidden>
+         class="modal-meta"
+         hidden
+         id="modalMeta"
+         role="dialog"
+         th:fragment="modalMeta">
 
         <div class="modal-meta-conteudo">
 
@@ -98,10 +97,10 @@
 
                 <h2 id="tituloModalMeta">Editar meta</h2>
 
-                <button type="button"
-                        id="btnFecharModalMeta"
+                <button aria-label="Fechar"
                         class="modal-meta-fechar"
-                        aria-label="Fechar">
+                        id="btnFecharModalMeta"
+                        type="button">
                     <span class="material-symbols-outlined">close</span>
                 </button>
 
@@ -122,13 +121,13 @@
 
                         <option value="">Selecione o tipo</option>
 
-                        <option value="CONSUMO"
-                                data-disponivel="true">
+                        <option data-disponivel="true"
+                                value="CONSUMO">
                             Consumo de energia (kWh)
                         </option>
 
-                        <option value="VALOR"
-                                data-disponivel="false">
+                        <option data-disponivel="false"
+                                value="VALOR">
                             Gastos de energia (R$)
                         </option>
 
@@ -138,32 +137,32 @@
 
                 <div class="modal-meta-campo">
 
-                    <label id="labelValorMeta"
-                           for="valorMetaFormulario">
+                    <label for="valorMetaFormulario"
+                           id="labelValorMeta">
                         Meta mensal de consumo (kWh)
                     </label>
 
-                    <input type="number"
-                           id="valorMetaFormulario"
-                           name="valor"
+                    <input id="valorMetaFormulario"
                            min="0.01"
-                           step="0.01"
+                           name="valor"
                            placeholder="Ex.: 250"
-                           required>
+                           required
+                           step="0.01"
+                           type="number">
 
                 </div>
 
                 <div class="modal-meta-acoes">
 
-                    <button type="button"
+                    <button class="btn-cancelar-meta"
                             id="btnCancelarMeta"
-                            class="btn-cancelar-meta">
+                            type="button">
                         Cancelar
                     </button>
 
-                    <button type="submit"
+                    <button class="btn-salvar-meta"
                             id="btnSalvarMeta"
-                            class="btn-salvar-meta">
+                            type="submit">
 
                         <span class="material-symbols-outlined">check</span>
                         <span>Salvar alterações</span>

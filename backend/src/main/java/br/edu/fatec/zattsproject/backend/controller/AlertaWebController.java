@@ -1,35 +1,30 @@
-
 package br.edu.fatec.zattsproject.backend.controller;
 
+import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Alerta;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.AlertaService;
 import br.edu.fatec.zattsproject.backend.service.AlertaService.ResultadoAlerta;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import java.util.Map;
-
 
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/notificacoes/alertas")
 public class AlertaWebController {
-
     private final AlertaService alertaService;
 
     @PostMapping("/criar")
-    public String criar(
-            @ModelAttribute Alerta alerta,
-            @RequestParam(defaultValue = "false") boolean canalPush,
-            @RequestParam(defaultValue = "false") boolean canalEmail,
-            @RequestParam(defaultValue = "false") boolean canalApp,
-            HttpSession session,
-            RedirectAttributes redirect) {
+    public String criar(@ModelAttribute Alerta alerta,
+                        @RequestParam(defaultValue = "false") boolean canalPush,
+                        @RequestParam(defaultValue = "false") boolean canalEmail,
+                        @RequestParam(defaultValue = "false") boolean canalApp, HttpSession session,
+                        RedirectAttributes redirect) {
 
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 
@@ -67,14 +62,11 @@ public class AlertaWebController {
     }
 
     @PostMapping("/{id}/editar")
-    public String editar(
-            @PathVariable String id,
-            @ModelAttribute Alerta dados,
-            @RequestParam(defaultValue = "false") boolean canalPush,
-            @RequestParam(defaultValue = "false") boolean canalEmail,
-            @RequestParam(defaultValue = "false") boolean canalApp,
-            HttpSession session,
-            RedirectAttributes redirect) {
+    public String editar(@PathVariable String id, @ModelAttribute Alerta dados,
+                         @RequestParam(defaultValue = "false") boolean canalPush,
+                         @RequestParam(defaultValue = "false") boolean canalEmail,
+                         @RequestParam(defaultValue = "false") boolean canalApp,
+                         HttpSession session, RedirectAttributes redirect) {
 
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 
@@ -86,11 +78,7 @@ public class AlertaWebController {
         dados.setCanalEmail(canalEmail);
         dados.setCanalApp(canalApp);
 
-        ResultadoAlerta resultado = alertaService.atualizar(
-                id,
-                usuario.getId(),
-                dados
-        );
+        ResultadoAlerta resultado = alertaService.atualizar(id, usuario.getId(), dados);
 
         if (resultado == ResultadoAlerta.SUCESSO) {
             redirect.addFlashAttribute("mensagem", "Alerta atualizado com sucesso!");
@@ -102,47 +90,28 @@ public class AlertaWebController {
     }
 
     @PostMapping("/{id}/ativar")
-    public ResponseEntity<?> ativar(
-            @PathVariable String id,
-            @RequestParam boolean ativo,
-            HttpSession session) {
+    public ResponseEntity<?> ativar(@PathVariable String id, @RequestParam boolean ativo,
+                                    HttpSession session) {
 
-        Usuario usuario =
-                (Usuario) session.getAttribute("usuarioLogado");
+        Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 
         if (usuario == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of(
-                            "erro",
-                            "Sua sessão expirou. Faça login novamente."
-                    ));
+                                 .body(Map.of("erro", "Sua sessão expirou. Faça login novamente."));
         }
 
-        ResultadoAlerta resultado = alertaService.ativar(
-                id,
-                usuario.getId(),
-                ativo
-        );
+        ResultadoAlerta resultado = alertaService.ativar(id, usuario.getId(), ativo);
 
         if (resultado == ResultadoAlerta.NAO_ENCONTRADO) {
             return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.ok(
-                Map.of(
-                        "ativo",
-                        ativo,
-                        "mensagem",
-                        "Estado do alerta atualizado com sucesso."
-                )
-        );
+        return ResponseEntity.ok(Map.of("ativo", ativo, "mensagem", "Estado do alerta atualizado com sucesso."));
     }
 
     @PostMapping("/{id}/excluir")
-    public String excluir(
-            @PathVariable String id,
-            HttpSession session,
-            RedirectAttributes redirect) {
+    public String excluir(@PathVariable String id, HttpSession session,
+                          RedirectAttributes redirect) {
 
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 
@@ -150,10 +119,7 @@ public class AlertaWebController {
             return "redirect:/login";
         }
 
-        ResultadoAlerta resultado = alertaService.excluir(
-                id,
-                usuario.getId()
-        );
+        ResultadoAlerta resultado = alertaService.excluir(id, usuario.getId());
 
         if (resultado == ResultadoAlerta.SUCESSO) {
             redirect.addFlashAttribute("mensagem", "Alerta excluído com sucesso!");

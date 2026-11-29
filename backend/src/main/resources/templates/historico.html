@@ -4,16 +4,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Histórico</title>
 
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/historico.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 
@@ -26,26 +26,26 @@
     <div class="hist-topo">
 
         <div class="hist-abas" role="tablist">
-            <button type="button" class="hist-aba" data-vista="semanal" role="tab">Semanal</button>
-            <button type="button" class="hist-aba ativa" data-vista="mensal" role="tab">Mensal</button>
-            <button type="button" class="hist-aba" data-vista="comparativo" role="tab">Comparativo mensal</button>
+            <button class="hist-aba" data-vista="semanal" role="tab" type="button">Semanal</button>
+            <button class="hist-aba ativa" data-vista="mensal" role="tab" type="button">Mensal</button>
+            <button class="hist-aba" data-vista="comparativo" role="tab" type="button">Comparativo mensal</button>
         </div>
 
-        <button type="button" class="hist-btn-exportar" id="btnExportarPdf">
+        <button class="hist-btn-exportar" id="btnExportarPdf" type="button">
             <span class="material-symbols-outlined">download</span>
             Exportar PDF
         </button>
 
     </div>
 
-    <section class="hist-vista" id="vistaSemanal" hidden>
+    <section class="hist-vista" hidden id="vistaSemanal">
 
         <div class="hist-titulo-linha">
             <h1>Histórico Semanal</h1>
 
             <div class="hist-seletor">
                 <span class="material-symbols-outlined">calendar_month</span>
-                <select id="semanalSeletor" aria-label="Escolher a semana"></select>
+                <select aria-label="Escolher a semana" id="semanalSeletor"></select>
                 <span class="material-symbols-outlined hist-seletor-seta">expand_more</span>
             </div>
         </div>
@@ -114,7 +114,7 @@
                 </span>
             </div>
 
-            <p class="hist-estado" id="semanalEstado" hidden></p>
+            <p class="hist-estado" hidden id="semanalEstado"></p>
 
             <div class="hist-grafico">
                 <canvas id="graficoSemanal"></canvas>
@@ -131,7 +131,7 @@
 
             <div class="hist-seletor">
                 <span class="material-symbols-outlined">calendar_month</span>
-                <select id="mensalSeletor" aria-label="Escolher o mês"></select>
+                <select aria-label="Escolher o mês" id="mensalSeletor"></select>
                 <span class="material-symbols-outlined hist-seletor-seta">expand_more</span>
             </div>
         </div>
@@ -200,7 +200,7 @@
                 </span>
             </div>
 
-            <p class="hist-estado" id="mensalEstado" hidden></p>
+            <p class="hist-estado" hidden id="mensalEstado"></p>
 
             <div class="hist-grafico hist-grafico-scroll">
                 <div class="hist-grafico-conteudo" id="graficoMensalConteudo">
@@ -217,14 +217,14 @@
 
     </section>
 
-    <section class="hist-vista" id="vistaComparativo" hidden>
+    <section class="hist-vista" hidden id="vistaComparativo">
 
         <div class="hist-titulo-linha">
             <h1>Histórico Comparativo</h1>
 
             <div class="hist-seletor">
                 <span class="material-symbols-outlined">calendar_month</span>
-                <select id="comparativoSeletor" aria-label="Escolher o mês a comparar"></select>
+                <select aria-label="Escolher o mês a comparar" id="comparativoSeletor"></select>
                 <span class="material-symbols-outlined hist-seletor-seta">expand_more</span>
             </div>
         </div>
@@ -304,7 +304,7 @@
                 </div>
             </div>
 
-            <p class="hist-estado" id="comparativoEstado" hidden></p>
+            <p class="hist-estado" hidden id="comparativoEstado"></p>
 
             <div class="hist-grafico hist-grafico-scroll">
                 <div class="hist-grafico-conteudo" id="graficoComparativoConteudo">

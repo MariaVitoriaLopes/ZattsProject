@@ -4,16 +4,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Questionário</title>
 
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/questionario.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
           rel="stylesheet">
 </head>
@@ -22,26 +22,26 @@
 
 <main class="quest-pagina">
 
-    <div class="quest-progresso"
-         role="progressbar"
+    <div aria-valuemax="100"
          aria-valuemin="0"
-         aria-valuemax="100"
-         aria-valuenow="14">
+         aria-valuenow="14"
+         class="quest-progresso"
+         role="progressbar">
         <div class="quest-progresso-barra"></div>
     </div>
 
     <div class="quest-topo">
-        <a th:href="@{/login}" class="quest-voltar">
+        <a class="quest-voltar" th:href="@{/login}">
             <span class="material-symbols-outlined">arrow_back</span>
             Voltar para Página de Login
         </a>
     </div>
 
     <!-- Mensagem de erro -->
-    <p th:if="${erro}"
-       th:text="${erro}"
-       role="alert"
-       style="color: #d32f2f; text-align: center;">
+    <p role="alert"
+       style="color: #d32f2f; text-align: center;"
+       th:if="${erro}"
+       th:text="${erro}">
     </p>
 
     <form class="quest-form"
@@ -51,9 +51,9 @@
 
         <!-- Token CSRF -->
         <input th:if="${_csrf != null}"
-               type="hidden"
                th:name="${_csrf.parameterName}"
-               th:value="${_csrf.token}">
+               th:value="${_csrf.token}"
+               type="hidden">
 
         <!-- Questão 01 -->
         <fieldset class="quest-pergunta ativa">
@@ -65,27 +65,27 @@
 
             <div class="quest-opcoes">
                 <label class="quest-opcao">
-                    <input type="radio" name="qtdPessoas" value="1" required>
+                    <input name="qtdPessoas" required type="radio" value="1">
                     <span>1 pessoa</span>
                 </label>
 
                 <label class="quest-opcao">
-                    <input type="radio" name="qtdPessoas" value="2">
+                    <input name="qtdPessoas" type="radio" value="2">
                     <span>2 pessoas</span>
                 </label>
 
                 <label class="quest-opcao">
-                    <input type="radio" name="qtdPessoas" value="3">
+                    <input name="qtdPessoas" type="radio" value="3">
                     <span>3 pessoas</span>
                 </label>
 
                 <label class="quest-opcao">
-                    <input type="radio" name="qtdPessoas" value="4">
+                    <input name="qtdPessoas" type="radio" value="4">
                     <span>4 pessoas</span>
                 </label>
 
                 <label class="quest-opcao">
-                    <input type="radio" name="qtdPessoas" value="5">
+                    <input name="qtdPessoas" type="radio" value="5">
                     <span>5 ou mais pessoas</span>
                 </label>
             </div>
@@ -100,11 +100,11 @@
             </h2>
 
             <div class="quest-campo quest-campo-select">
-                <select name="concessionaria"
-                        aria-label="Concessionária de energia"
+                <select aria-label="Concessionária de energia"
+                        name="concessionaria"
                         required>
 
-                    <option value="" selected disabled>
+                    <option disabled selected value="">
                         Selecione sua concessionária
                     </option>
 
@@ -133,10 +133,10 @@
             </h2>
 
             <div class="quest-campo">
-                <input type="date"
+                <input aria-label="Data de vencimento"
                        name="vencimentoUltimaConta"
-                       aria-label="Data de vencimento"
-                       required>
+                       required
+                       type="date">
             </div>
         </fieldset>
 
@@ -159,15 +159,15 @@
                     <div class="quest-campo quest-moeda">
                         <span>R$</span>
 
-                        <input type="text"
+                        <input aria-label="Valor da conta do mês anterior"
                                id="valorMes1"
-                               name="valorMes1"
                                inputmode="decimal"
-                               placeholder="0,00"
+                               name="valorMes1"
                                pattern="[0-9]+([.,][0-9]{1,2})?"
+                               placeholder="0,00"
+                               required
                                title="Digite um valor, por exemplo 250,00"
-                               aria-label="Valor da conta do mês anterior"
-                               required>
+                               type="text">
                     </div>
 
                     <label class="quest-rotulo quest-rotulo-campo"
@@ -176,15 +176,15 @@
                     </label>
 
                     <div class="quest-campo quest-consumo">
-                        <input type="text"
+                        <input aria-label="Consumo de energia do mês anterior"
                                id="consumoMes1"
-                               name="consumoMes1"
                                inputmode="decimal"
-                               placeholder="Ex.: 185"
+                               name="consumoMes1"
                                pattern="[0-9]+([.,][0-9]{1,2})?"
+                               placeholder="Ex.: 185"
+                               required
                                title="Informe o consumo em kWh, por exemplo 185"
-                               aria-label="Consumo de energia do mês anterior"
-                               required>
+                               type="text">
 
                         <span class="quest-unidade">kWh</span>
                     </div>
@@ -192,9 +192,9 @@
 
                 <!-- Imagem explicativa -->
                 <figure class="quest-ajuda-conta">
-                    <img th:src="@{/images/exemplo_consumo_conta.png}"
-                         alt="Exemplo de conta de energia com o consumo em kWh destacado"
-                         loading="lazy">
+                    <img alt="Exemplo de conta de energia com o consumo em kWh destacado"
+                         loading="lazy"
+                         th:src="@{/images/exemplo_consumo_conta.png}">
 
                     <figcaption>
                         Procure na sua conta o campo "Consumo" ou
@@ -227,14 +227,14 @@
             <div class="quest-campo quest-moeda">
                 <span>R$</span>
 
-                <input type="text"
+                <input aria-label="Valor da conta de dois meses atrás"
                        id="valorMes2"
-                       name="valorMes2"
                        inputmode="decimal"
-                       placeholder="0,00"
+                       name="valorMes2"
                        pattern="[0-9]+([.,][0-9]{1,2})?"
+                       placeholder="0,00"
                        title="Digite um valor, por exemplo 250,00"
-                       aria-label="Valor da conta de dois meses atrás">
+                       type="text">
             </div>
 
             <label class="quest-rotulo quest-rotulo-campo"
@@ -243,14 +243,14 @@
             </label>
 
             <div class="quest-campo quest-consumo">
-                <input type="text"
+                <input aria-label="Consumo de energia de dois meses atrás"
                        id="consumoMes2"
-                       name="consumoMes2"
                        inputmode="decimal"
-                       placeholder="Ex.: 185"
+                       name="consumoMes2"
                        pattern="[0-9]+([.,][0-9]{1,2})?"
+                       placeholder="Ex.: 185"
                        title="Informe o consumo em kWh, por exemplo 185"
-                       aria-label="Consumo de energia de dois meses atrás">
+                       type="text">
 
                 <span class="quest-unidade">kWh</span>
             </div>
@@ -278,14 +278,14 @@
             <div class="quest-campo quest-moeda">
                 <span>R$</span>
 
-                <input type="text"
+                <input aria-label="Valor da conta de três meses atrás"
                        id="valorMes3"
-                       name="valorMes3"
                        inputmode="decimal"
-                       placeholder="0,00"
+                       name="valorMes3"
                        pattern="[0-9]+([.,][0-9]{1,2})?"
+                       placeholder="0,00"
                        title="Digite um valor, por exemplo 250,00"
-                       aria-label="Valor da conta de três meses atrás">
+                       type="text">
             </div>
 
             <label class="quest-rotulo quest-rotulo-campo"
@@ -294,14 +294,14 @@
             </label>
 
             <div class="quest-campo quest-consumo">
-                <input type="text"
+                <input aria-label="Consumo de energia de três meses atrás"
                        id="consumoMes3"
-                       name="consumoMes3"
                        inputmode="decimal"
-                       placeholder="Ex.: 185"
+                       name="consumoMes3"
                        pattern="[0-9]+([.,][0-9]{1,2})?"
+                       placeholder="Ex.: 185"
                        title="Informe o consumo em kWh, por exemplo 185"
-                       aria-label="Consumo de energia de três meses atrás">
+                       type="text">
 
                 <span class="quest-unidade">kWh</span>
             </div>
@@ -317,19 +317,19 @@
 
             <div class="quest-opcoes">
                 <label class="quest-opcao">
-                    <input type="radio"
+                    <input id="metaSim"
                            name="definirMeta"
-                           id="metaSim"
-                           value="sim"
-                           required>
+                           required
+                           type="radio"
+                           value="sim">
 
                     <span>Sim</span>
                 </label>
 
                 <label class="quest-opcao">
-                    <input type="radio"
+                    <input id="metaNao"
                            name="definirMeta"
-                           id="metaNao"
+                           type="radio"
                            value="nao">
 
                     <span>Não</span>
@@ -338,8 +338,8 @@
 
             <!-- Escolha do tipo de meta -->
             <div class="quest-condicional"
-                 id="escolhaTipoMeta"
-                 hidden>
+                 hidden
+                 id="escolhaTipoMeta">
 
                 <h2 class="quest-enunciado">
                     Qual tipo de meta deseja definir?
@@ -347,18 +347,18 @@
 
                 <div class="quest-opcoes">
                     <label class="quest-opcao">
-                        <input type="radio"
+                        <input id="tipoConsumo"
                                name="tipoMeta"
-                               id="tipoConsumo"
+                               type="radio"
                                value="CONSUMO">
 
                         <span>Consumo (kWh)</span>
                     </label>
 
                     <label class="quest-opcao">
-                        <input type="radio"
+                        <input id="tipoValor"
                                name="tipoMeta"
-                               id="tipoValor"
+                               type="radio"
                                value="VALOR">
 
                         <span>Valor (R$)</span>
@@ -368,8 +368,8 @@
 
             <!-- Campo para informar a meta -->
             <div class="quest-condicional"
-                 id="campoValorMeta"
-                 hidden>
+                 hidden
+                 id="campoValorMeta">
 
                 <label class="quest-rotulo"
                        for="valorMeta"
@@ -380,13 +380,13 @@
                 <div class="quest-campo quest-moeda">
                     <span id="unidadeMeta">R$</span>
 
-                    <input type="text"
-                           id="valorMeta"
-                           name="valorMeta"
+                    <input id="valorMeta"
                            inputmode="decimal"
-                           placeholder="0,00"
+                           name="valorMeta"
                            pattern="[0-9]+([.,][0-9]{1,2})?"
-                           title="Digite um valor positivo">
+                           placeholder="0,00"
+                           title="Digite um valor positivo"
+                           type="text">
                 </div>
             </div>
         </fieldset>
@@ -394,10 +394,10 @@
         <!-- Navegação -->
         <div class="quest-navegacao">
 
-            <button type="button"
-                    class="quest-btn-secundario"
+            <button class="quest-btn-secundario"
+                    disabled
                     id="btnAnterior"
-                    disabled>
+                    type="button">
 
                 <span class="material-symbols-outlined">
                     arrow_back
@@ -406,9 +406,9 @@
                 Anterior
             </button>
 
-            <button type="button"
-                    class="quest-btn-primario"
-                    id="btnProxima">
+            <button class="quest-btn-primario"
+                    id="btnProxima"
+                    type="button">
 
                 <span id="textoProxima">Próxima</span>
 

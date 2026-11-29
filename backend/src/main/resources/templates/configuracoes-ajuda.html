@@ -4,8 +4,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Configurações</title>
 
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
@@ -13,8 +13,8 @@
     <link rel="stylesheet" th:href="@{/css/configuracoes.css}">
     <link rel="stylesheet" th:href="@{/css/ajuda.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 
@@ -27,30 +27,30 @@
     <h1 class="titulo-pagina">Configurações</h1>
 
     <div class="abas-config">
-        <a th:href="@{/configuracoes}" class="aba">
+        <a class="aba" th:href="@{/configuracoes}">
             <span class="material-symbols-outlined">person</span>
             <span class="aba-texto">Conta</span>
         </a>
 
-        <a th:href="@{/configuracoes/notificacoes}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/notificacoes}">
             <span class="material-symbols-outlined">notifications</span>
             <span class="aba-texto">Notificações</span>
         </a>
 
-        <a th:href="@{/configuracoes/preferencias}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/preferencias}">
             <span class="material-symbols-outlined">tune</span>
             <span class="aba-texto">Preferências</span>
         </a>
 
-        <a th:href="@{/configuracoes/dispositivos}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/dispositivos}">
             <span class="material-symbols-outlined">devices</span>
             <span class="aba-texto">Dispositivos</span>
         </a>
-        <a th:href="@{/configuracoes/privacidade}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/privacidade}">
             <span class="material-symbols-outlined">shield</span>
             <span class="aba-texto">Privacidade e Dados</span>
         </a>
-        <a th:href="@{/configuracoes/ajuda}" class="aba ativa">
+        <a class="aba ativa" th:href="@{/configuracoes/ajuda}">
             <span class="material-symbols-outlined">help</span>
             <span class="aba-texto">Ajuda e Suporte</span>
         </a>
@@ -71,7 +71,9 @@
 
                 <div class="campo-input ajuda-busca">
                     <span class="material-symbols-outlined ajuda-busca-icone">search</span>
-                    <input type="search" id="ajudaBusca" placeholder="Buscar nas perguntas frequentes" aria-label="Buscar nas perguntas frequentes">
+                    <input aria-label="Buscar nas perguntas frequentes" id="ajudaBusca"
+                           placeholder="Buscar nas perguntas frequentes"
+                           type="search">
                 </div>
 
                 <div class="ajuda-faq" id="ajudaFaq">
@@ -81,7 +83,8 @@
                             <span>Como conecto um novo dispositivo à minha conta?</span>
                             <span class="material-symbols-outlined">expand_more</span>
                         </summary>
-                        <p>Acesse Configurações, abra a aba Dispositivos e clique em "Adicionar dispositivo". Informe um nome e o código que acompanha o quadro de energia.</p>
+                        <p>Acesse Configurações, abra a aba Dispositivos e clique em "Adicionar dispositivo". Informe um
+                            nome e o código que acompanha o quadro de energia.</p>
                     </details>
 
                     <details class="ajuda-pergunta">
@@ -89,7 +92,8 @@
                             <span>Por que meu dispositivo aparece como desconectado?</span>
                             <span class="material-symbols-outlined">expand_more</span>
                         </summary>
-                        <p>Isso acontece quando o Zatts deixa de receber leituras por algum tempo. Verifique se o quadro está ligado e se a rede Wi-Fi da residência está funcionando.</p>
+                        <p>Isso acontece quando o Zatts deixa de receber leituras por algum tempo. Verifique se o quadro
+                            está ligado e se a rede Wi-Fi da residência está funcionando.</p>
                     </details>
 
                     <details class="ajuda-pergunta">
@@ -97,7 +101,8 @@
                             <span>Como defino uma meta mensal de consumo?</span>
                             <span class="material-symbols-outlined">expand_more</span>
                         </summary>
-                        <p>Na tela Notificações, abra a aba Metas e crie uma nova meta com o valor em reais. Você também pode definir a meta ao responder o questionário inicial.</p>
+                        <p>Na tela Notificações, abra a aba Metas e crie uma nova meta com o valor em reais. Você também
+                            pode definir a meta ao responder o questionário inicial.</p>
                     </details>
 
                     <details class="ajuda-pergunta">
@@ -105,7 +110,8 @@
                             <span>Como crio um alerta personalizado?</span>
                             <span class="material-symbols-outlined">expand_more</span>
                         </summary>
-                        <p>Na tela Notificações, abra a aba Alertas personalizados e crie um alerta com o limite de consumo que deseja acompanhar.</p>
+                        <p>Na tela Notificações, abra a aba Alertas personalizados e crie um alerta com o limite de
+                            consumo que deseja acompanhar.</p>
                     </details>
 
                     <details class="ajuda-pergunta">
@@ -113,7 +119,8 @@
                             <span>Como altero o tema ou a cor de destaque?</span>
                             <span class="material-symbols-outlined">expand_more</span>
                         </summary>
-                        <p>Em Configurações, abra a aba Preferências e escolha o modo (automático, claro ou escuro) e a cor de destaque que preferir.</p>
+                        <p>Em Configurações, abra a aba Preferências e escolha o modo (automático, claro ou escuro) e a
+                            cor de destaque que preferir.</p>
                     </details>
 
                     <details class="ajuda-pergunta">
@@ -121,7 +128,8 @@
                             <span>Esqueci minha senha. O que faço?</span>
                             <span class="material-symbols-outlined">expand_more</span>
                         </summary>
-                        <p>Na tela de login, use a opção de recuperar senha e siga as instruções enviadas para o seu e-mail. Se estiver logado, você pode trocar a senha na aba Conta.</p>
+                        <p>Na tela de login, use a opção de recuperar senha e siga as instruções enviadas para o seu
+                            e-mail. Se estiver logado, você pode trocar a senha na aba Conta.</p>
                     </details>
 
                     <details class="ajuda-pergunta">
@@ -129,12 +137,13 @@
                             <span>Como excluo minha conta e meus dados?</span>
                             <span class="material-symbols-outlined">expand_more</span>
                         </summary>
-                        <p>Na aba Conta, clique em "Deletar minha conta". Para apagar só o histórico de consumo, use a aba Privacidade e Dados.</p>
+                        <p>Na aba Conta, clique em "Deletar minha conta". Para apagar só o histórico de consumo, use a
+                            aba Privacidade e Dados.</p>
                     </details>
 
                 </div>
 
-                <p class="ajuda-vazio" id="ajudaVazio" hidden>
+                <p class="ajuda-vazio" hidden id="ajudaVazio">
                     Nenhuma pergunta encontrada. Tente outras palavras ou fale com o suporte abaixo.
                 </p>
 
@@ -192,13 +201,13 @@
 
             <div class="bloco-ajuda-conteudo">
 
-                <form class="ajuda-form" id="formSuporte" th:action="@{/configuracoes/ajuda/contato}" method="post">
+                <form class="ajuda-form" id="formSuporte" method="post" th:action="@{/configuracoes/ajuda/contato}">
 
                     <div class="campo">
                         <label for="ajudaAssunto">Assunto</label>
                         <div class="campo-input">
                             <select id="ajudaAssunto" name="assunto" required>
-                                <option value="" selected disabled>Selecione um assunto</option>
+                                <option disabled selected value="">Selecione um assunto</option>
                                 <option value="conta">Conta e acesso</option>
                                 <option value="dispositivo">Dispositivos</option>
                                 <option value="consumo">Consumo e leituras</option>
@@ -213,19 +222,19 @@
                     <div class="campo">
                         <label for="ajudaMensagem">Mensagem</label>
                         <textarea id="ajudaMensagem"
-                                  name="mensagem"
-                                  rows="6"
                                   maxlength="1000"
+                                  name="mensagem"
                                   placeholder="Conte com detalhes como podemos ajudar"
-                                  required></textarea>
+                                  required
+                                  rows="6"></textarea>
                         <span class="ajuda-contador" id="ajudaContador">0 / 1000</span>
                     </div>
 
                     <div class="ajuda-form-acoes">
-                        <button type="submit" class="btn-salvar-tudo" id="btnEnviarSuporte">Enviar mensagem</button>
+                        <button class="btn-salvar-tudo" id="btnEnviarSuporte" type="submit">Enviar mensagem</button>
                     </div>
 
-                    <p class="ajuda-retorno" id="ajudaRetorno" hidden></p>
+                    <p class="ajuda-retorno" hidden id="ajudaRetorno"></p>
 
                 </form>
 

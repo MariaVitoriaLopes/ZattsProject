@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Alertas</title>
 
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
@@ -15,8 +14,8 @@
 
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 
@@ -33,7 +32,7 @@
             <p>Defina regras personalizadas para os eventos que você quer acompanhar por meio de notificações</p>
         </div>
 
-        <button type="button" id="btnCriarAlerta" class="botao-criar">
+        <button class="botao-criar" id="btnCriarAlerta" type="button">
             <span class="material-symbols-outlined">add</span>
             Criar alerta
         </button>
@@ -131,11 +130,11 @@
                 <label class="switch"
                        th:attr="aria-label=|Ativar alerta ${alerta.nome}|">
 
-                    <input type="checkbox"
+                    <input aria-label="Ativar ou desativar alerta"
                            class="toggle-alerta"
-                           th:checked="${alerta.ativo == true}"
                            th:attr="data-id=${alerta.id}"
-                           aria-label="Ativar ou desativar alerta">
+                           th:checked="${alerta.ativo == true}"
+                           type="checkbox">
 
                     <span></span>
 
@@ -145,9 +144,8 @@
 
             <div class="alerta-acoes">
 
-                <button type="button"
+                <button aria-label="Editar alerta"
                         class="editar-alerta"
-                        aria-label="Editar alerta"
                         th:attr="data-id=${alerta.id},
                              data-nome=${alerta.nome},
                              data-icone=${alerta.icone},
@@ -160,22 +158,23 @@
                              data-canal-app=${alerta.canalApp},
                              data-lembrete=${alerta.lembrete},
                              data-repetir=${alerta.repetir},
-                             data-ativo=${alerta.ativo}">
+                             data-ativo=${alerta.ativo}"
+                        type="button">
 
                     <span class="material-symbols-outlined">edit</span>
 
                 </button>
 
-                <form method="post"
-                      class="excluir-alerta"
+                <form class="excluir-alerta"
+                      method="post"
                       th:action="@{/notificacoes/alertas/{id}/excluir(id=${alerta.id})}">
 
                     <input th:if="${_csrf != null}"
-                           type="hidden"
                            th:name="${_csrf.parameterName}"
-                           th:value="${_csrf.token}">
+                           th:value="${_csrf.token}"
+                           type="hidden">
 
-                    <button type="submit" aria-label="Excluir alerta">
+                    <button aria-label="Excluir alerta" type="submit">
                         <span class="material-symbols-outlined">delete</span>
                     </button>
 
@@ -201,18 +200,18 @@
 
 <!-- MODAL CRIAR / EDITAR ALERTA -->
 
-<div class="fundo-modal" id="modalAlerta" hidden>
+<div class="fundo-modal" hidden id="modalAlerta">
 
-    <div class="modal-conteudo"
-         role="dialog"
+    <div aria-labelledby="tituloModal"
          aria-modal="true"
-         aria-labelledby="tituloModal">
+         class="modal-conteudo"
+         role="dialog">
 
         <div class="modal-topo">
 
             <h2 id="tituloModal">Novo alerta</h2>
 
-            <button type="button" id="btnFecharModal" aria-label="Fechar">
+            <button aria-label="Fechar" id="btnFecharModal" type="button">
                 <span class="material-symbols-outlined">close</span>
             </button>
 
@@ -223,9 +222,9 @@
               th:action="@{/notificacoes/alertas/criar}">
 
             <input th:if="${_csrf != null}"
-                   type="hidden"
                    th:name="${_csrf.parameterName}"
-                   th:value="${_csrf.token}">
+                   th:value="${_csrf.token}"
+                   type="hidden">
 
             <div class="modal-grade">
 
@@ -236,31 +235,31 @@
 
                         <div class="grade-icones">
                             <label class="opcao-icone">
-                                <input type="radio" name="icone" value="bolt" checked>
+                                <input checked name="icone" type="radio" value="bolt">
                                 <span class="material-symbols-outlined">bolt</span>
                             </label>
                             <label class="opcao-icone">
-                                <input type="radio" name="icone" value="flag">
+                                <input name="icone" type="radio" value="flag">
                                 <span class="material-symbols-outlined">flag</span>
                             </label>
                             <label class="opcao-icone">
-                                <input type="radio" name="icone" value="shield">
+                                <input name="icone" type="radio" value="shield">
                                 <span class="material-symbols-outlined">shield</span>
                             </label>
                             <label class="opcao-icone">
-                                <input type="radio" name="icone" value="wifi_off">
+                                <input name="icone" type="radio" value="wifi_off">
                                 <span class="material-symbols-outlined">wifi_off</span>
                             </label>
                             <label class="opcao-icone">
-                                <input type="radio" name="icone" value="power_settings_new">
+                                <input name="icone" type="radio" value="power_settings_new">
                                 <span class="material-symbols-outlined">power_settings_new</span>
                             </label>
                             <label class="opcao-icone">
-                                <input type="radio" name="icone" value="alarm_on">
+                                <input name="icone" type="radio" value="alarm_on">
                                 <span class="material-symbols-outlined">alarm_on</span>
                             </label>
                             <label class="opcao-icone">
-                                <input type="radio" name="icone" value="crisis_alert">
+                                <input name="icone" type="radio" value="crisis_alert">
                                 <span class="material-symbols-outlined">crisis_alert</span>
                             </label>
                         </div>
@@ -270,11 +269,11 @@
                         <label for="nomeAlerta">Nome</label>
 
                         <input id="nomeAlerta"
-                               name="nome"
-                               type="text"
                                maxlength="100"
+                               name="nome"
+                               placeholder="Ex.: Queda de energia"
                                required
-                               placeholder="Ex.: Queda de energia">
+                               type="text">
                     </div>
 
                     <div class="campo">
@@ -309,26 +308,26 @@
                     <div class="modal-duplo">
 
                         <div class="campo">
-                            <label id="labelLimite" for="valorLimite">Limite de consumo (kWh)</label>
+                            <label for="valorLimite" id="labelLimite">Limite de consumo (kWh)</label>
 
                             <input id="valorLimite"
-                                   name="valorLimite"
-                                   type="number"
                                    min="0.01"
-                                   step="0.01"
+                                   name="valorLimite"
+                                   placeholder="Ex.: 200"
                                    required
-                                   placeholder="Ex.: 200">
+                                   step="0.01"
+                                   type="number">
                         </div>
 
                         <div class="campo">
                             <label for="percentualLimite">Percentual atingido</label>
 
                             <input id="percentualLimite"
-                                   name="percentualLimite"
-                                   type="number"
                                    min="0.01"
+                                   name="percentualLimite"
+                                   placeholder="Ex.: 80"
                                    step="0.01"
-                                   placeholder="Ex.: 80">
+                                   type="number">
                         </div>
 
                     </div>
@@ -338,15 +337,15 @@
 
                         <div class="grupo-canais">
                             <label class="opcao-check">
-                                <input type="checkbox" name="canalPush" value="true" checked>
+                                <input checked name="canalPush" type="checkbox" value="true">
                                 <span>Push</span>
                             </label>
                             <label class="opcao-check">
-                                <input type="checkbox" name="canalEmail" value="true" checked>
+                                <input checked name="canalEmail" type="checkbox" value="true">
                                 <span>E-mail</span>
                             </label>
                             <label class="opcao-check">
-                                <input type="checkbox" name="canalApp" value="true" checked>
+                                <input checked name="canalApp" type="checkbox" value="true">
                                 <span>Apenas no aplicativo</span>
                             </label>
                         </div>
@@ -372,7 +371,7 @@
                         <div class="campo-select">
                             <select id="repetirAlerta" name="repetir">
                                 <option value="NUNCA">Não repetir</option>
-                                <option value="1_HORA" selected>A cada 1 hora</option>
+                                <option selected value="1_HORA">A cada 1 hora</option>
                                 <option value="6_HORAS">A cada 6 horas</option>
                                 <option value="DIARIO">Diariamente</option>
                             </select>
@@ -382,16 +381,16 @@
 
                     <div class="campo campo-ativo" id="campoAtivo">
 
-                        <input type="hidden"
+                        <input id="ativoFalso"
                                name="ativo"
-                               value="false"
-                               id="ativoFalso">
+                               type="hidden"
+                               value="false">
 
-                        <input type="checkbox"
-                               name="ativo"
-                               value="true"
+                        <input checked
                                id="ativoAlerta"
-                               checked>
+                               name="ativo"
+                               type="checkbox"
+                               value="true">
 
                         <label for="ativoAlerta">Ativar alerta</label>
 
@@ -399,13 +398,13 @@
 
                     <div class="modal-botoes">
 
-                        <button type="button"
+                        <button class="botao-cancelar"
                                 id="btnCancelar"
-                                class="botao-cancelar">
+                                type="button">
                             Cancelar
                         </button>
 
-                        <button type="submit" class="botao-salvar" id="btnSalvarAlerta">
+                        <button class="botao-salvar" id="btnSalvarAlerta" type="submit">
                             <span class="material-symbols-outlined">add</span>
                             <span id="textoSalvarAlerta">Criar novo alerta</span>
                         </button>

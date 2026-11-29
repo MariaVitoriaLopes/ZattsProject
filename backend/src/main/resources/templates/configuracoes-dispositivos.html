@@ -4,8 +4,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Configurações</title>
 
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
@@ -13,8 +13,8 @@
     <link rel="stylesheet" th:href="@{/css/configuracoes.css}">
     <link rel="stylesheet" th:href="@{/css/dispositivos.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 
@@ -26,35 +26,36 @@
 
     <h1 class="titulo-pagina">Configurações</h1>
 
-    </div><div class="abas-config">
-    <a th:href="@{/configuracoes}" class="aba">
-        <span class="material-symbols-outlined">person</span>
-        <span class="aba-texto">Conta</span>
-    </a>
+    </div>
+    <div class="abas-config">
+        <a class="aba" th:href="@{/configuracoes}">
+            <span class="material-symbols-outlined">person</span>
+            <span class="aba-texto">Conta</span>
+        </a>
 
-    <a th:href="@{/configuracoes/notificacoes}" class="aba">
-        <span class="material-symbols-outlined">notifications</span>
-        <span class="aba-texto">Notificações</span>
-    </a>
+        <a class="aba" th:href="@{/configuracoes/notificacoes}">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="aba-texto">Notificações</span>
+        </a>
 
-    <a th:href="@{/configuracoes/preferencias}" class="aba">
-        <span class="material-symbols-outlined">tune</span>
-        <span class="aba-texto">Preferências</span>
-    </a>
+        <a class="aba" th:href="@{/configuracoes/preferencias}">
+            <span class="material-symbols-outlined">tune</span>
+            <span class="aba-texto">Preferências</span>
+        </a>
 
-    <a th:href="@{/configuracoes/dispositivos}" class="aba ativa">
-        <span class="material-symbols-outlined">devices</span>
-        <span class="aba-texto">Dispositivos</span>
-    </a>
-    <a th:href="@{/configuracoes/privacidade}" class="aba">
-        <span class="material-symbols-outlined">shield</span>
-        <span class="aba-texto">Privacidade e Dados</span>
-    </a>
-    <a th:href="@{/configuracoes/ajuda}" class="aba">
-        <span class="material-symbols-outlined">help</span>
-        <span class="aba-texto">Ajuda e Suporte</span>
-    </a>
-</div>
+        <a class="aba ativa" th:href="@{/configuracoes/dispositivos}">
+            <span class="material-symbols-outlined">devices</span>
+            <span class="aba-texto">Dispositivos</span>
+        </a>
+        <a class="aba" th:href="@{/configuracoes/privacidade}">
+            <span class="material-symbols-outlined">shield</span>
+            <span class="aba-texto">Privacidade e Dados</span>
+        </a>
+        <a class="aba" th:href="@{/configuracoes/ajuda}">
+            <span class="material-symbols-outlined">help</span>
+            <span class="aba-texto">Ajuda e Suporte</span>
+        </a>
+    </div>
 
     <section class="card-dispositivos">
 
@@ -92,8 +93,8 @@
                     id="listaDispositivos">
 
                     <li class="disp-item"
-                        th:each="sessao : ${sessoes}"
-                        th:attr="data-sessao-id=${sessao.id}">
+                        th:attr="data-sessao-id=${sessao.id}"
+                        th:each="sessao : ${sessoes}">
 
                         <div class="disp-icone">
 
@@ -134,11 +135,11 @@
 
                         </div>
 
-                        <button type="button"
-                                class="disp-btn-desconectar"
+                        <button class="disp-btn-desconectar"
                                 data-acao="desconectar"
                                 th:attr="data-sessao-id=${sessao.id},
-                                     data-atual=${sessao.atual}">
+                                     data-atual=${sessao.atual}"
+                                type="button">
                             Desconectar
                         </button>
 

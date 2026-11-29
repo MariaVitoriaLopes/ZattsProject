@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR"
       xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Notificações</title>
 
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
@@ -17,8 +16,8 @@
 
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
           rel="stylesheet">
@@ -33,8 +32,8 @@
     <div class="topo-pagina">
         <h1 class="titulo-pagina">Notificações</h1>
         <div class="topo-acoes" id="topoAcoes">
-            <button type="button" class="btn-topo" id="btnMarcarTodas">Marcar todas como lidas</button>
-            <button type="button" class="btn-topo btn-topo-perigo" id="btnLimparTodas">Limpar todas</button>
+            <button class="btn-topo" id="btnMarcarTodas" type="button">Marcar todas como lidas</button>
+            <button class="btn-topo btn-topo-perigo" id="btnLimparTodas" type="button">Limpar todas</button>
         </div>
     </div>
 
@@ -42,21 +41,21 @@
 
     <nav class="abas-config">
 
-        <button type="button"
-                class="aba ativa"
-                data-aba="geral">
+        <button class="aba ativa"
+                data-aba="geral"
+                type="button">
             Geral
         </button>
 
-        <button type="button"
-                class="aba"
-                data-aba="metas">
+        <button class="aba"
+                data-aba="metas"
+                type="button">
             Metas
         </button>
 
-        <button type="button"
-                class="aba"
-                data-aba="personalizados">
+        <button class="aba"
+                data-aba="personalizados"
+                type="button">
             Alertas personalizados
         </button>
 
@@ -70,9 +69,9 @@
             th:if="${notificacoes != null and !#lists.isEmpty(notificacoes)}">
 
             <li class="notificacao"
-                th:each="notificacao : ${notificacoes}"
                 th:attr="data-notificacao-id=${notificacao.id},
-                     data-lida=${notificacao.lida}">
+                     data-lida=${notificacao.lida}"
+                th:each="notificacao : ${notificacoes}">
 
                 <div class="notificacao-icone">
 
@@ -105,10 +104,13 @@
                 </div>
 
                 <div class="notificacao-acoes">
-                    <button type="button" class="notificacao-lida" data-acao="lida" aria-label="Marcar como lida" title="Marcar como lida">
+                    <button aria-label="Marcar como lida" class="notificacao-lida" data-acao="lida"
+                            title="Marcar como lida"
+                            type="button">
                         <span class="material-symbols-outlined">done</span>
                     </button>
-                    <button type="button" class="notificacao-excluir" data-acao="excluir" aria-label="Excluir notificação" title="Excluir">
+                    <button aria-label="Excluir notificação" class="notificacao-excluir" data-acao="excluir"
+                            title="Excluir" type="button">
                         <span class="material-symbols-outlined">delete</span>
                     </button>
                 </div>
@@ -117,7 +119,7 @@
 
         </ul>
 
-        <div class="alertas-vazio" id="vazioGeral" hidden>
+        <div class="alertas-vazio" hidden id="vazioGeral">
             <span class="material-symbols-outlined">notifications_off</span>
             <h3>Nenhuma notificação recebida</h3>
             <p>Suas notificações aparecerão aqui quando houver novidades.</p>
@@ -142,7 +144,7 @@
 
     <!-- METAS -->
 
-    <section class="card-notificacoes" id="aba-metas" hidden>
+    <section class="card-notificacoes" hidden id="aba-metas">
 
         <div class="alertas-topo">
 
@@ -182,8 +184,8 @@
     <!-- ALERTAS PERSONALIZADOS -->
 
     <section class="card-notificacoes"
-             id="aba-personalizados"
-             hidden>
+             hidden
+             id="aba-personalizados">
 
         <div class="alertas-topo">
 
@@ -254,21 +256,21 @@
 
 <!-- MODAL CRIAR / EDITAR META -->
 
-<div class="modal-alerta" id="modalMeta" hidden>
+<div class="modal-alerta" hidden id="modalMeta">
 
-    <div class="modal-conteudo"
-         role="dialog"
+    <div aria-labelledby="tituloModalMeta"
          aria-modal="true"
-         aria-labelledby="tituloModalMeta">
+         class="modal-conteudo"
+         role="dialog">
 
         <div class="modal-topo">
 
             <h2 id="tituloModalMeta">Criar meta</h2>
 
-            <button type="button"
+            <button aria-label="Fechar"
                     class="modal-fechar"
                     id="btnFecharModalMeta"
-                    aria-label="Fechar">
+                    type="button">
 
                 <span class="material-symbols-outlined">close</span>
 
@@ -282,9 +284,9 @@
               th:attr="data-url-criar=@{/notificacoes/metas/criar},data-url-editar=@{/notificacoes/metas/editar}">
 
             <input th:if="${_csrf != null}"
-                   type="hidden"
                    th:name="${_csrf.parameterName}"
-                   th:value="${_csrf.token}">
+                   th:value="${_csrf.token}"
+                   type="hidden">
 
             <div class="campo-alerta">
 
@@ -296,17 +298,17 @@
                         name="tipoMeta"
                         required>
 
-                    <option value="" selected disabled>
+                    <option disabled selected value="">
                         Selecione o tipo de meta
                     </option>
 
-                    <option value="CONSUMO"
-                            th:attr="data-disponivel=${configuracao == null or configuracao.metaConsumoKwh == null}">
+                    <option th:attr="data-disponivel=${configuracao == null or configuracao.metaConsumoKwh == null}"
+                            value="CONSUMO">
                         Consumo de energia (kWh)
                     </option>
 
-                    <option value="VALOR"
-                            th:attr="data-disponivel=${configuracao == null or configuracao.metaGastoReais == null}">
+                    <option th:attr="data-disponivel=${configuracao == null or configuracao.metaGastoReais == null}"
+                            value="VALOR">
                         Gastos de energia (R$)
                     </option>
 
@@ -321,27 +323,27 @@
                     Valor da meta
                 </label>
 
-                <input type="number"
-                       id="valorMetaFormulario"
-                       name="valorMeta"
+                <input id="valorMetaFormulario"
                        min="0.01"
-                       step="0.01"
+                       name="valorMeta"
                        placeholder="Ex.: 250"
-                       required>
+                       required
+                       step="0.01"
+                       type="number">
 
             </div>
 
             <div class="modal-acoes">
 
-                <button type="button"
-                        class="btn-cancelar"
-                        id="btnCancelarMeta">
+                <button class="btn-cancelar"
+                        id="btnCancelarMeta"
+                        type="button">
                     Cancelar
                 </button>
 
-                <button type="submit"
-                        class="btn-salvar"
-                        id="btnSalvarMeta">
+                <button class="btn-salvar"
+                        id="btnSalvarMeta"
+                        type="submit">
                     Salvar meta
                 </button>
 

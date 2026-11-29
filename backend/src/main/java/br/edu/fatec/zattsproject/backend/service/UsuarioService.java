@@ -1,6 +1,6 @@
-
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.util.List;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -10,12 +10,9 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class UsuarioService {
-
     private final UsuarioRepository repository;
     private final PasswordEncoder passwordEncoder;
     private final MongoTemplate mongoTemplate;
@@ -28,11 +25,7 @@ public class UsuarioService {
         return repository.findById(id).orElse(null);
     }
 
-    public ResultadoUsuario atualizarDados(
-            String id,
-            String nome,
-            String email,
-            String telefone) {
+    public ResultadoUsuario atualizarDados(String id, String nome, String email, String telefone) {
 
         Usuario usuario = buscarPorId(id);
 
@@ -40,8 +33,7 @@ public class UsuarioService {
             return ResultadoUsuario.NAO_ENCONTRADO;
         }
 
-        if (nome == null || nome.isBlank()
-                || email == null || email.isBlank()) {
+        if (nome == null || nome.isBlank() || email == null || email.isBlank()) {
             return ResultadoUsuario.CAMPOS_OBRIGATORIOS;
         }
 
@@ -64,10 +56,7 @@ public class UsuarioService {
         return ResultadoUsuario.SUCESSO;
     }
 
-    public ResultadoUsuario atualizarSenha(
-            String id,
-            String senha,
-            String confirmarSenha) {
+    public ResultadoUsuario atualizarSenha(String id, String senha, String confirmarSenha) {
 
         Usuario usuario = buscarPorId(id);
 
@@ -75,8 +64,8 @@ public class UsuarioService {
             return ResultadoUsuario.NAO_ENCONTRADO;
         }
 
-        if (senha == null || senha.isBlank()
-                || confirmarSenha == null || confirmarSenha.isBlank()) {
+        if (senha == null || senha.isBlank() || confirmarSenha == null ||
+            confirmarSenha.isBlank()) {
             return ResultadoUsuario.CAMPOS_OBRIGATORIOS;
         }
 
@@ -102,9 +91,7 @@ public class UsuarioService {
             return ResultadoUsuario.NAO_ENCONTRADO;
         }
 
-        Query query = new Query(
-                Criteria.where("usuarioId").is(id)
-        );
+        Query query = new Query(Criteria.where("usuarioId").is(id));
 
         mongoTemplate.remove(query, "configuracoes");
         mongoTemplate.remove(query, "alertas");
@@ -118,12 +105,6 @@ public class UsuarioService {
     }
 
     public enum ResultadoUsuario {
-        SUCESSO,
-        CAMPOS_OBRIGATORIOS,
-        EMAIL_INVALIDO,
-        EMAIL_JA_CADASTRADO,
-        SENHAS_DIFERENTES,
-        SENHA_INVALIDA,
-        NAO_ENCONTRADO
+        SUCESSO, CAMPOS_OBRIGATORIOS, EMAIL_INVALIDO, EMAIL_JA_CADASTRADO, SENHAS_DIFERENTES, SENHA_INVALIDA, NAO_ENCONTRADO
     }
 }

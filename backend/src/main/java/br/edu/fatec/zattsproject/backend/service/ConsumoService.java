@@ -1,5 +1,8 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 import br.edu.fatec.zattsproject.backend.dto.ConsumoDiarioDTO;
 import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
@@ -12,18 +15,9 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.YearMonth;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
-
 @Slf4j
 @Service
 public class ConsumoService {
-
     private final ConsumoRepository repository;
     private final ConsumoRealtimeRepository realtimeRepository;
     private final ConfiguracaoService configuracaoService;
@@ -31,13 +25,12 @@ public class ConsumoService {
     private final CalculadoraTarifaService calculadoraTarifaService;
     private final MqttLeituraService mqttLeituraService;
 
-    public ConsumoService(
-            ConsumoRepository repository,
-            ConsumoRealtimeRepository realtimeRepository,
-            ConfiguracaoService configuracaoService,
-            AlertaDisparoService alertaDisparoService,
-            CalculadoraTarifaService calculadoraTarifaService,
-            @Lazy MqttLeituraService mqttLeituraService) {
+    public ConsumoService(ConsumoRepository repository,
+                          ConsumoRealtimeRepository realtimeRepository,
+                          ConfiguracaoService configuracaoService,
+                          AlertaDisparoService alertaDisparoService,
+                          CalculadoraTarifaService calculadoraTarifaService,
+                          @Lazy MqttLeituraService mqttLeituraService) {
         this.repository = repository;
         this.realtimeRepository = realtimeRepository;
         this.configuracaoService = configuracaoService;
@@ -59,9 +52,11 @@ public class ConsumoService {
         return salvo;
     }
 
-    public void salvarRealtimeMinuto(String usuarioId, String dispositivoId, double somaKwh, LocalDateTime minutoChave) {
+    public void salvarRealtimeMinuto(String usuarioId, String dispositivoId, double somaKwh,
+                                     LocalDateTime minutoChave) {
         ZoneId zoneIdBrasil = ZoneId.of("America/Sao_Paulo");
-        ZonedDateTime meiaNoiteProximoDia = minutoChave.toLocalDate().plusDays(1).atStartOfDay(zoneIdBrasil);
+        ZonedDateTime meiaNoiteProximoDia = minutoChave.toLocalDate().plusDays(1)
+                                                       .atStartOfDay(zoneIdBrasil);
         Date dataExpiracaoMeiaNoite = Date.from(meiaNoiteProximoDia.toInstant());
 
         ConsumoRealtime rt = new ConsumoRealtime();
@@ -94,16 +89,12 @@ public class ConsumoService {
         LocalDateTime fimHoje = hoje.plusDays(1).atStartOfDay().minusNanos(1);
 
         List<Consumo> leiturasMes = repository.findByUsuarioIdAndDataHoraBetween(usuarioId, inicioMes, fimHoje);
-        double acumuladoKwh = leiturasMes.stream()
-                .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0)
-                .sum();
+        double acumuladoKwh = leiturasMes.stream().mapToDouble(c -> c.getConsumoKwh() != null ?
+                c.getConsumoKwh() : 0.0).sum();
 
-        List<ConsumoRealtime> realtimeHoje = realtimeRepository.findByUsuarioIdAndDataHoraBetween(
-                usuarioId, hoje.atStartOfDay(), fimHoje
-        );
-        acumuladoKwh += realtimeHoje.stream()
-                .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0)
-                .sum();
+        List<ConsumoRealtime> realtimeHoje = realtimeRepository.findByUsuarioIdAndDataHoraBetween(usuarioId, hoje.atStartOfDay(), fimHoje);
+        acumuladoKwh += realtimeHoje.stream().mapToDouble(c -> c.getConsumoKwh() != null ?
+                c.getConsumoKwh() : 0.0).sum();
 
         return acumuladoKwh;
     }
@@ -114,16 +105,12 @@ public class ConsumoService {
         LocalDateTime fimHoje = hoje.plusDays(1).atStartOfDay().minusNanos(1);
 
         List<Consumo> leiturasMes = repository.findByDispositivoIdAndDataHoraBetween(dispositivoId, inicioMes, fimHoje);
-        double acumuladoKwh = leiturasMes.stream()
-                .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0)
-                .sum();
+        double acumuladoKwh = leiturasMes.stream().mapToDouble(c -> c.getConsumoKwh() != null ?
+                c.getConsumoKwh() : 0.0).sum();
 
-        List<ConsumoRealtime> realtimeHoje = realtimeRepository.findByDispositivoIdAndDataHoraBetween(
-                dispositivoId, hoje.atStartOfDay(), fimHoje
-        );
-        acumuladoKwh += realtimeHoje.stream()
-                .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0)
-                .sum();
+        List<ConsumoRealtime> realtimeHoje = realtimeRepository.findByDispositivoIdAndDataHoraBetween(dispositivoId, hoje.atStartOfDay(), fimHoje);
+        acumuladoKwh += realtimeHoje.stream().mapToDouble(c -> c.getConsumoKwh() != null ?
+                c.getConsumoKwh() : 0.0).sum();
 
         return acumuladoKwh;
     }
@@ -133,29 +120,27 @@ public class ConsumoService {
         LocalDateTime agora = LocalDateTime.now(ZoneId.of("America/Sao_Paulo"));
 
         Configuracao configuracao = configuracaoService.buscarPorUsuario(usuarioId);
-        double limiteMeta = (configuracao != null && configuracao.getMetaConsumoKwh() != null)
-                ? configuracao.getMetaConsumoKwh()
-                : 0.0;
+        double limiteMeta = (configuracao != null && configuracao.getMetaConsumoKwh() != null) ?
+                configuracao.getMetaConsumoKwh() : 0.0;
 
         // 1. ACUMULADO DIÁRIO (BANCO PERMANENTE + REALTIME DO DIA)
         LocalDateTime inicioHoje = hoje.atStartOfDay();
         LocalDateTime fimHoje = hoje.plusDays(1).atStartOfDay().minusNanos(1);
         List<Consumo> leiturasHoje = repository.findByUsuarioIdAndDataHoraBetween(usuarioId, inicioHoje, fimHoje);
         double consumoTotalDiarioKwh = leiturasHoje.stream()
-                .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0).sum();
+                                                   .mapToDouble(c -> c.getConsumoKwh() != null ?
+                                                           c.getConsumoKwh() : 0.0).sum();
 
         List<ConsumoRealtime> realtimeHoje = realtimeRepository.findByUsuarioIdAndDataHoraBetween(usuarioId, inicioHoje, fimHoje);
-        consumoTotalDiarioKwh += realtimeHoje.stream()
-                .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0).sum();
+        consumoTotalDiarioKwh += realtimeHoje.stream().mapToDouble(c -> c.getConsumoKwh() != null ?
+                c.getConsumoKwh() : 0.0).sum();
 
         // 2. ACUMULADO MENSAL + ESTIMATIVA IDÊNTICA À DO /HISTORICO
         double acumuladoMesKwh = obterConsumoAcumuladoMesAtual(usuarioId);
         double emMemoria = mqttLeituraService.obterConsumoAcumuladoHoraAtual(usuarioId);
         double totalMesComMemoria = acumuladoMesKwh + emMemoria;
 
-        double valorContaEstimadoMesReais = calcularEstimativaMes(
-                usuarioId, YearMonth.from(hoje), totalMesComMemoria
-        );
+        double valorContaEstimadoMesReais = calcularEstimativaMes(usuarioId, YearMonth.from(hoje), totalMesComMemoria);
 
         DashboardDTO dto = new DashboardDTO();
         dto.setConsumoTotalDiarioKwh(arredondar(consumoTotalDiarioKwh, 5));
@@ -165,7 +150,7 @@ public class ConsumoService {
         dto.setValorContaEstimadoMesReais(valorContaEstimadoMesReais);
         dto.setStatusEstimativaConta("Estimativa oficial Elektro (TE + TUSD + ICMS + PIS/COFINS + CIP)");
 
-        double percentual = limiteMeta > 0 ? (totalMesComMemoria / limiteMeta) * 100.0 : 0.0;
+        double percentual = limiteMeta > 0 ? totalMesComMemoria / limiteMeta * 100.0 : 0.0;
         dto.setPercentualMetaAtingida(arredondar(percentual, 1));
 
         if (percentual >= 100) {
@@ -183,11 +168,10 @@ public class ConsumoService {
             LocalDateTime inicioMinuto = minutoAlvo.withSecond(0).withNano(0);
             LocalDateTime fimMinuto = minutoAlvo.withSecond(59).withNano(999999999);
 
-            List<ConsumoRealtime> leiturasMinuto = realtimeRepository.findByUsuarioIdAndDataHoraBetween(
-                    usuarioId, inicioMinuto, fimMinuto
-            );
+            List<ConsumoRealtime> leiturasMinuto = realtimeRepository.findByUsuarioIdAndDataHoraBetween(usuarioId, inicioMinuto, fimMinuto);
             double consumoMinuto = leiturasMinuto.stream()
-                    .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0).sum();
+                                                 .mapToDouble(c -> c.getConsumoKwh() != null ?
+                                                         c.getConsumoKwh() : 0.0).sum();
 
             DashboardDTO.PontoGraficoMinuto p = new DashboardDTO.PontoGraficoMinuto();
             p.setHora(minutoAlvo.format(DateTimeFormatter.ofPattern("HH:mm")));
@@ -202,22 +186,25 @@ public class ConsumoService {
             Map<String, Double> consumoPorHora = new LinkedHashMap<>();
             for (Consumo c : todasLeituras) {
                 if (c.getDataHora() != null) {
-                    String chaveHora = c.getDataHora().format(DateTimeFormatter.ofPattern("HH")) + "h";
+                    String chaveHora =
+                            c.getDataHora().format(DateTimeFormatter.ofPattern("HH")) + "h";
                     double kwh = c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0;
                     consumoPorHora.merge(chaveHora, kwh, Double::sum);
                 }
             }
-            List<DashboardDTO.PontoGraficoHora> listaOrdenada = new ArrayList<>(
-                    consumoPorHora.entrySet().stream().map(entry -> {
-                        DashboardDTO.PontoGraficoHora p = new DashboardDTO.PontoGraficoHora();
-                        p.setHora(entry.getKey());
-                        p.setConsumoKwh(arredondar(entry.getValue(), 3));
-                        return p;
-                    }).toList()
-            );
+            List<DashboardDTO.PontoGraficoHora> listaOrdenada = new ArrayList<>(consumoPorHora.entrySet()
+                                                                                              .stream()
+                                                                                              .map(entry -> {
+                                                                                                  DashboardDTO.PontoGraficoHora p = new DashboardDTO.PontoGraficoHora();
+                                                                                                  p.setHora(entry.getKey());
+                                                                                                  p.setConsumoKwh(arredondar(entry.getValue(), 3));
+                                                                                                  return p;
+                                                                                              })
+                                                                                              .toList());
             Collections.reverse(listaOrdenada);
             if (listaOrdenada.size() > 10) {
-                listaOrdenada = listaOrdenada.subList(listaOrdenada.size() - 10, listaOrdenada.size());
+                listaOrdenada = listaOrdenada.subList(
+                        listaOrdenada.size() - 10, listaOrdenada.size());
             }
             dto.setConsumoDiarioHoras(listaOrdenada);
         } else {
@@ -229,9 +216,8 @@ public class ConsumoService {
         for (int i = 2; i >= 0; i--) {
             LocalDate mesRef = hoje.minusMonths(i);
             YearMonth ymRef = YearMonth.from(mesRef);
-            double valorEstimado = (i == 0)
-                    ? valorContaEstimadoMesReais
-                    : obterEstimativaMes(usuarioId, ymRef);
+            double valorEstimado =
+                    (i == 0) ? valorContaEstimadoMesReais : obterEstimativaMes(usuarioId, ymRef);
 
             String nomeMes = mesRef.format(DateTimeFormatter.ofPattern("MMM", new Locale("pt", "BR")));
             nomeMes = nomeMes.substring(0, 1).toUpperCase() + nomeMes.substring(1).replace(".", "");
@@ -252,29 +238,22 @@ public class ConsumoService {
         Double tarifaPersonalizada = (tarifaKwh > 0) ? tarifaKwh : null;
 
         CalculadoraTarifaService.BandeiraTarifaria bandeira =
-                (configuracao != null && configuracao.getBandeiraAtual() != null)
-                        ? configuracao.getBandeiraAtual()
-                        : CalculadoraTarifaService.BandeiraTarifaria.VERDE;
+                (configuracao != null && configuracao.getBandeiraAtual() != null) ?
+                        configuracao.getBandeiraAtual() :
+                        CalculadoraTarifaService.BandeiraTarifaria.VERDE;
 
-        return arredondar(
-                calculadoraTarifaService.calcularEstimativaOficialContaMensal(
-                        consumoMensalKwh,
-                        tarifaPersonalizada,
-                        bandeira
-                ),
-                2
-        );
+        return arredondar(calculadoraTarifaService.calcularEstimativaOficialContaMensal(consumoMensalKwh, tarifaPersonalizada, bandeira), 2);
     }
 
-    public double calcularEstimativaMes(String usuarioId, YearMonth mes, double consumoAcumuladoKwh) {
+    public double calcularEstimativaMes(String usuarioId, YearMonth mes,
+                                        double consumoAcumuladoKwh) {
         LocalDate hoje = LocalDate.now(ZoneId.of("America/Sao_Paulo"));
         double consumoConsiderado = consumoAcumuladoKwh;
 
         if (mes.equals(YearMonth.from(hoje))) {
             int diasDecorridos = hoje.getDayOfMonth();
-            consumoConsiderado = diasDecorridos > 0
-                    ? (consumoAcumuladoKwh / diasDecorridos) * mes.lengthOfMonth()
-                    : 0.0;
+            consumoConsiderado = diasDecorridos > 0 ?
+                    consumoAcumuladoKwh / diasDecorridos * mes.lengthOfMonth() : 0.0;
         }
 
         return calcularEstimativaContaMensal(usuarioId, consumoConsiderado);
@@ -285,18 +264,16 @@ public class ConsumoService {
         LocalDateTime fimMes = mes.atEndOfMonth().plusDays(1).atStartOfDay().minusNanos(1);
 
         List<Consumo> leituras = repository.findByUsuarioIdAndDataHoraBetween(usuarioId, inicioMes, fimMes);
-        double consumoAcumulado = leituras.stream()
-                .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0)
-                .sum();
+        double consumoAcumulado = leituras.stream().mapToDouble(c -> c.getConsumoKwh() != null ?
+                c.getConsumoKwh() : 0.0).sum();
 
         LocalDate hoje = LocalDate.now(ZoneId.of("America/Sao_Paulo"));
         if (mes.equals(YearMonth.from(hoje))) {
-            List<ConsumoRealtime> rtHoje = realtimeRepository.findByUsuarioIdAndDataHoraBetween(
-                    usuarioId, hoje.atStartOfDay(), hoje.plusDays(1).atStartOfDay().minusNanos(1)
-            );
-            consumoAcumulado += rtHoje.stream()
-                    .mapToDouble(c -> c.getConsumoKwh() != null ? c.getConsumoKwh() : 0.0)
-                    .sum();
+            List<ConsumoRealtime> rtHoje = realtimeRepository.findByUsuarioIdAndDataHoraBetween(usuarioId, hoje.atStartOfDay(), hoje.plusDays(1)
+                                                                                                                                    .atStartOfDay()
+                                                                                                                                    .minusNanos(1));
+            consumoAcumulado += rtHoje.stream().mapToDouble(c -> c.getConsumoKwh() != null ?
+                    c.getConsumoKwh() : 0.0).sum();
             consumoAcumulado += mqttLeituraService.obterConsumoAcumuladoHoraAtual(usuarioId);
         }
 
@@ -307,10 +284,8 @@ public class ConsumoService {
         return repository.findByUsuarioIdOrderByDataHoraDesc(usuarioId);
     }
 
-    public List<ConsumoDiarioDTO> listarTotaisDiarios(
-            String usuarioId,
-            LocalDate inicio,
-            LocalDate fim) {
+    public List<ConsumoDiarioDTO> listarTotaisDiarios(String usuarioId, LocalDate inicio,
+                                                      LocalDate fim) {
         if (usuarioId == null || usuarioId.isBlank()) {
             throw new IllegalArgumentException("Usuário não informado.");
         }
@@ -322,26 +297,27 @@ public class ConsumoService {
         }
         LocalDateTime inicioConsulta = inicio.atStartOfDay();
         LocalDateTime fimConsulta = fim.plusDays(1).atStartOfDay();
-        List<Consumo> leituras = repository.buscarPorUsuarioEIntervaloOrdenado(
-                usuarioId, inicioConsulta, fimConsulta
-        );
+        List<Consumo> leituras = repository.buscarPorUsuarioEIntervaloOrdenado(usuarioId, inicioConsulta, fimConsulta);
         Map<LocalDate, Double> consumoPorDia = new TreeMap<>();
 
         for (Consumo consumo : leituras) {
-            if (consumo.getDataHora() == null) continue;
-            double kwh = (consumo.getConsumoKwh() != null && Double.isFinite(consumo.getConsumoKwh()) && consumo.getConsumoKwh() >= 0)
-                    ? consumo.getConsumoKwh() : 0.0;
+            if (consumo.getDataHora() == null) {
+                continue;
+            }
+            double kwh =
+                    (consumo.getConsumoKwh() != null && Double.isFinite(consumo.getConsumoKwh()) &&
+                     consumo.getConsumoKwh() >= 0) ? consumo.getConsumoKwh() : 0.0;
             consumoPorDia.merge(consumo.getDataHora().toLocalDate(), kwh, Double::sum);
         }
 
         LocalDate hoje = LocalDate.now(ZoneId.of("America/Sao_Paulo"));
         if (!hoje.isBefore(inicio) && !hoje.isAfter(fim)) {
-            List<ConsumoRealtime> realtimeHoje = realtimeRepository.findByUsuarioIdAndDataHoraBetween(
-                    usuarioId, hoje.atStartOfDay(), hoje.plusDays(1).atStartOfDay().minusNanos(1)
-            );
+            List<ConsumoRealtime> realtimeHoje = realtimeRepository.findByUsuarioIdAndDataHoraBetween(usuarioId, hoje.atStartOfDay(), hoje.plusDays(1)
+                                                                                                                                          .atStartOfDay()
+                                                                                                                                          .minusNanos(1));
             for (ConsumoRealtime rt : realtimeHoje) {
-                double kwh = (rt.getConsumoKwh() != null && Double.isFinite(rt.getConsumoKwh()) && rt.getConsumoKwh() >= 0)
-                        ? rt.getConsumoKwh() : 0.0;
+                double kwh = (rt.getConsumoKwh() != null && Double.isFinite(rt.getConsumoKwh()) &&
+                              rt.getConsumoKwh() >= 0) ? rt.getConsumoKwh() : 0.0;
                 consumoPorDia.merge(hoje, kwh, Double::sum);
             }
             double emMemoria = mqttLeituraService.obterConsumoAcumuladoHoraAtual(usuarioId);
@@ -351,16 +327,16 @@ public class ConsumoService {
         }
 
         double tarifaKwh = configuracaoService.obterTarifaKwh(usuarioId);
-        if (tarifaKwh <= 0) tarifaKwh = 0.88;
+        if (tarifaKwh <= 0) {
+            tarifaKwh = 0.88;
+        }
         final double tarifaFinal = tarifaKwh;
 
-        return consumoPorDia.entrySet().stream()
-                .map(entry -> {
-                    double kwh = arredondar(entry.getValue(), 5);
-                    double reais = arredondar(kwh * tarifaFinal, 2);
-                    return new ConsumoDiarioDTO(entry.getKey(), kwh, reais);
-                })
-                .toList();
+        return consumoPorDia.entrySet().stream().map(entry -> {
+            double kwh = arredondar(entry.getValue(), 5);
+            double reais = arredondar(kwh * tarifaFinal, 2);
+            return new ConsumoDiarioDTO(entry.getKey(), kwh, reais);
+        }).toList();
     }
 
     public long apagarHistoricoPorUsuario(String usuarioId) {

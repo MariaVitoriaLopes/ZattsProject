@@ -1,5 +1,8 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.util.List;
 import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
@@ -15,15 +18,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import java.time.YearMonth;
-import java.time.ZoneId;
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/web/dashboard")
 @RequiredArgsConstructor
 public class DashboardWebApiController {
-
     private final SseService sseService;
     private final ConsumoService consumoService;
     private final MqttLeituraService mqttLeituraService;
@@ -31,9 +29,8 @@ public class DashboardWebApiController {
 
     private String obterUsuarioId(HttpSession session) {
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
-        return (usuario != null && usuario.getId() != null)
-                ? usuario.getId()
-                : "6ae2afdbe3f4de30aa7d8f38";
+        return (usuario != null && usuario.getId() != null) ? usuario.getId() :
+                "6ae2afdbe3f4de30aa7d8f38";
     }
 
     @GetMapping(value = "/sse", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
@@ -59,9 +56,10 @@ public class DashboardWebApiController {
         double valorContaAtualizado = consumoService.calcularEstimativaMes(usuarioId, mesAtual, totalMensal);
 
         dto.setValorContaEstimadoMesReais(valorContaAtualizado);
-        if (dto.getValorContaEstimadoReais() != null && !dto.getValorContaEstimadoReais().isEmpty()) {
+        if (dto.getValorContaEstimadoReais() != null &&
+            !dto.getValorContaEstimadoReais().isEmpty()) {
             dto.getValorContaEstimadoReais().get(dto.getValorContaEstimadoReais().size() - 1)
-                    .setValor(valorContaAtualizado);
+               .setValor(valorContaAtualizado);
         }
 
         // 4. Atualiza os kWh no DTO a cada 5 segundos
@@ -70,14 +68,16 @@ public class DashboardWebApiController {
 
         // 5. Recalcula o custo diário em R$
         double tarifaKwh = configuracaoService.obterTarifaKwh(usuarioId);
-        if (tarifaKwh <= 0) tarifaKwh = 0.85;
+        if (tarifaKwh <= 0) {
+            tarifaKwh = 0.85;
+        }
         double custoAtualizado = totalDiario * tarifaKwh;
         dto.setMetaGastoKwh(Math.round(custoAtualizado * 100.0) / 100.0);
 
         // 6. Recalcula a porcentagem da meta dinamicamente
         double limiteMeta = dto.getMetaConsumoMensalLimiteKwh();
         if (limiteMeta > 0) {
-            double percentual = (totalMensal / limiteMeta) * 100.0;
+            double percentual = totalMensal / limiteMeta * 100.0;
             dto.setPercentualMetaAtingida(Math.round(percentual * 10.0) / 10.0);
         }
 

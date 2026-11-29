@@ -4,15 +4,15 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Questionário</title>
 
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/questionario.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 
@@ -21,19 +21,20 @@
 <main class="quest-pagina">
 
     <div class="quest-topo">
-        <a th:href="@{/login}" class="quest-voltar">
+        <a class="quest-voltar" th:href="@{/login}">
             <span class="material-symbols-outlined">arrow_back</span>
             Voltar para Página de Login
         </a>
 
-        <img th:src="@{/images/logotipo.svg}" alt="Zatts" class="quest-logo">
+        <img alt="Zatts" class="quest-logo" th:src="@{/images/logotipo.svg}">
     </div>
 
     <section class="quest-conteudo">
         <h1>Vamos entender o uso de energia da sua casa?</h1>
 
-        <p>Responda a 7 perguntas rápidas para podermos analisar seu perfil de consumo e gerar recomendações personalizadas.</p>
-        <a th:href="@{/questionario/perguntas}" class="quest-btn-primario">
+        <p>Responda a 7 perguntas rápidas para podermos analisar seu perfil de consumo e gerar recomendações
+            personalizadas.</p>
+        <a class="quest-btn-primario" th:href="@{/questionario/perguntas}">
             Começar questionário
             <span class="material-symbols-outlined">arrow_forward</span>
         </a>
@@ -41,7 +42,8 @@
 
     <p class="quest-privacidade">
         <span class="material-symbols-outlined">info</span>
-        Suas informações são confidenciais e usadas apenas para tornar sua experiência mais completa. Não compartilhamos seus dados com terceiros.
+        Suas informações são confidenciais e usadas apenas para tornar sua experiência mais completa. Não compartilhamos
+        seus dados com terceiros.
     </p>
 
 </main>

@@ -1,28 +1,22 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.util.Optional;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class AutenticacaoService {
-
     private final UsuarioRepository repository;
     private final PasswordEncoder passwordEncoder;
 
-    public ResultadoCadastro cadastrar(
-            String email,
-            String senha,
-            String confirmarSenha) {
+    public ResultadoCadastro cadastrar(String email, String senha, String confirmarSenha) {
 
-        if (email == null || email.isBlank()
-                || senha == null || senha.isBlank()
-                || confirmarSenha == null || confirmarSenha.isBlank()) {
+        if (email == null || email.isBlank() || senha == null || senha.isBlank() ||
+            confirmarSenha == null || confirmarSenha.isBlank()) {
 
             return ResultadoCadastro.CAMPOS_OBRIGATORIOS;
         }
@@ -45,22 +39,17 @@ public class AutenticacaoService {
             return ResultadoCadastro.EMAIL_JA_CADASTRADO;
         }
 
-        Usuario usuario = Usuario.builder()
-                .email(email)
-                .senha(passwordEncoder.encode(senha))
-                .build();
+        Usuario usuario = Usuario.builder().email(email).senha(passwordEncoder.encode(senha))
+                                 .build();
 
         repository.save(usuario);
 
         return ResultadoCadastro.SUCESSO;
     }
 
-    public ResultadoLogin autenticar(
-            String email,
-            String senha) {
+    public ResultadoLogin autenticar(String email, String senha) {
 
-        if (email == null || email.isBlank()
-                || senha == null || senha.isBlank()) {
+        if (email == null || email.isBlank() || senha == null || senha.isBlank()) {
 
             return ResultadoLogin.CAMPOS_OBRIGATORIOS;
         }
@@ -82,21 +71,6 @@ public class AutenticacaoService {
         return ResultadoLogin.SUCESSO;
     }
 
-    public enum ResultadoCadastro {
-        SUCESSO,
-        CAMPOS_OBRIGATORIOS,
-        EMAIL_INVALIDO,
-        SENHAS_DIFERENTES,
-        SENHA_INVALIDA,
-        EMAIL_JA_CADASTRADO
-    }
-
-    public enum ResultadoLogin {
-        SUCESSO,
-        CAMPOS_OBRIGATORIOS,
-        CREDENCIAIS_INVALIDAS
-    }
-
     public Optional<Usuario> buscarUsuarioPorEmail(String email) {
 
         if (email == null || email.isBlank()) {
@@ -106,5 +80,13 @@ public class AutenticacaoService {
         email = email.trim().toLowerCase();
 
         return repository.findByEmail(email);
+    }
+
+    public enum ResultadoCadastro {
+        SUCESSO, CAMPOS_OBRIGATORIOS, EMAIL_INVALIDO, SENHAS_DIFERENTES, SENHA_INVALIDA, EMAIL_JA_CADASTRADO
+    }
+
+    public enum ResultadoLogin {
+        SUCESSO, CAMPOS_OBRIGATORIOS, CREDENCIAIS_INVALIDAS
     }
 }

@@ -1,17 +1,15 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
+import java.util.List;
 import br.edu.fatec.zattsproject.backend.model.Previsao;
 import br.edu.fatec.zattsproject.backend.service.PrevisaoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/previsoes")
 @RequiredArgsConstructor
 public class PrevisaoController {
-
     private final PrevisaoService service;
 
     @PostMapping

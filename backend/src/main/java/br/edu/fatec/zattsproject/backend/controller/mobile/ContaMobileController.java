@@ -1,47 +1,26 @@
 package br.edu.fatec.zattsproject.backend.controller.mobile;
 
+import java.util.HashMap;
+import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
-
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @RestController
 @RequestMapping("/api/mobile/conta")
 @RequiredArgsConstructor
 public class ContaMobileController {
-
     private final UsuarioRepository usuarioRepository;
     private final ConfiguracaoService configuracaoService;
     private final PasswordEncoder passwordEncoder;
-
-    public record ContaRequest(
-            String nome,
-            String email,
-            String telefone,
-            String fusoHorario,
-            String cep,
-            String logradouro,
-            String numero,
-            String complemento,
-            String bairro,
-            String cidade,
-            String uf,
-            String senhaAtual,
-            String novaSenha,
-            String confirmarSenha
-    ) {}
 
     private Usuario buscarUsuario(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
@@ -83,71 +62,64 @@ public class ContaMobileController {
 
         if (usuario == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("erro", "Sessão expirada."));
+                                 .body(Map.of("erro", "Sessão expirada."));
         }
 
         return ResponseEntity.ok(montarResposta(usuario));
     }
 
     @PutMapping
-    public ResponseEntity<?> atualizar(
-            @RequestBody ContaRequest dados,
-            HttpServletRequest request
-    ) {
+    public ResponseEntity<?> atualizar(@RequestBody ContaRequest dados,
+                                       HttpServletRequest request) {
         Usuario usuario = buscarUsuario(request);
 
         if (usuario == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("erro", "Sessão expirada."));
+                                 .body(Map.of("erro", "Sessão expirada."));
         }
 
-        if (dados.nome() == null || dados.nome().isBlank()
-                || dados.email() == null || dados.email().isBlank()) {
+        if (dados.nome() == null || dados.nome().isBlank() || dados.email() == null ||
+            dados.email().isBlank()) {
             return ResponseEntity.badRequest()
-                    .body(Map.of("erro", "Nome e e-mail são obrigatórios."));
+                                 .body(Map.of("erro", "Nome e e-mail são obrigatórios."));
         }
 
         String email = dados.email().trim().toLowerCase();
 
         if (!email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("erro", "E-mail inválido."));
+            return ResponseEntity.badRequest().body(Map.of("erro", "E-mail inválido."));
         }
 
-        if (!email.equals(usuario.getEmail())
-                && usuarioRepository.findByEmail(email).isPresent()) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("erro", "E-mail já cadastrado."));
+        if (!email.equals(usuario.getEmail()) && usuarioRepository.findByEmail(email).isPresent()) {
+            return ResponseEntity.badRequest().body(Map.of("erro", "E-mail já cadastrado."));
         }
 
         String novaSenha = dados.novaSenha();
         String confirmarSenha = dados.confirmarSenha();
         String senhaAtual = dados.senhaAtual();
 
-        boolean alterarSenha = (novaSenha != null && !novaSenha.isEmpty())
-                || (confirmarSenha != null && !confirmarSenha.isEmpty())
-                || (senhaAtual != null && !senhaAtual.isEmpty());
+        boolean alterarSenha = (novaSenha != null && !novaSenha.isEmpty()) ||
+                               (confirmarSenha != null && !confirmarSenha.isEmpty()) ||
+                               (senhaAtual != null && !senhaAtual.isEmpty());
 
         if (alterarSenha) {
             if (senhaAtual == null || senhaAtual.isEmpty()) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("erro", "Informe sua senha atual."));
+                return ResponseEntity.badRequest().body(Map.of("erro", "Informe sua senha atual."));
             }
 
             if (!passwordEncoder.matches(senhaAtual, usuario.getSenha())) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("erro", "Senha atual incorreta."));
+                return ResponseEntity.badRequest().body(Map.of("erro", "Senha atual incorreta."));
             }
 
             if (novaSenha == null || !novaSenha.equals(confirmarSenha)) {
                 return ResponseEntity.badRequest()
-                        .body(Map.of("erro", "As novas senhas não coincidem."));
+                                     .body(Map.of("erro", "As novas senhas não coincidem."));
             }
 
             if (!novaSenha.matches("^(?=\\S+$)(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$")) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("erro", "A senha deve ter pelo menos 8 caracteres, " +
-                                "uma letra maiúscula, uma minúscula, um número e um caractere especial."));
+                return ResponseEntity.badRequest().body(Map.of("erro",
+                        "A senha deve ter pelo menos 8 caracteres, " +
+                        "uma letra maiúscula, uma minúscula, um número e um caractere especial."));
             }
         }
 
@@ -183,5 +155,13 @@ public class ContaMobileController {
         }
 
         return ResponseEntity.ok(montarResposta(usuario));
+    }
+
+    public record ContaRequest(String nome, String email, String telefone, String fusoHorario,
+                               String cep,
+                               String logradouro, String numero, String complemento, String bairro,
+                               String cidade,
+                               String uf, String senhaAtual, String novaSenha,
+                               String confirmarSenha) {
     }
 }

@@ -6,17 +6,12 @@ import jakarta.servlet.http.HttpSessionListener;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class SessaoHttpSessionListener
-        implements HttpSessionListener {
-
+public class SessaoHttpSessionListener implements HttpSessionListener {
     private final SessaoService sessaoService;
 
     @Override
-    public void sessionDestroyed(
-            HttpSessionEvent event) {
+    public void sessionDestroyed(HttpSessionEvent event) {
 
-        sessaoService.encerrarPorSessionId(
-                event.getSession().getId()
-        );
+        sessaoService.encerrarPorSessionId(event.getSession().getId());
     }
 }

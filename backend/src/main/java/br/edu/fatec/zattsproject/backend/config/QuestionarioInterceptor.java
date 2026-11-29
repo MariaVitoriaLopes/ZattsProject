@@ -1,4 +1,3 @@
-
 package br.edu.fatec.zattsproject.backend.config;
 
 import br.edu.fatec.zattsproject.backend.model.Usuario;
@@ -12,15 +11,12 @@ import org.springframework.web.servlet.HandlerInterceptor;
 @Component
 @RequiredArgsConstructor
 public class QuestionarioInterceptor implements HandlerInterceptor {
-
     private final UsuarioRepository usuarioRepository;
 
     @Override
-    public boolean preHandle(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            Object handler
-    ) throws Exception {
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response,
+                             Object handler) throws
+            Exception {
 
         var session = request.getSession(false);
 
@@ -29,17 +25,14 @@ public class QuestionarioInterceptor implements HandlerInterceptor {
             return false;
         }
 
-        Usuario usuarioSessao =
-                (Usuario) session.getAttribute("usuarioLogado");
+        Usuario usuarioSessao = (Usuario) session.getAttribute("usuarioLogado");
 
         if (usuarioSessao == null) {
             response.sendRedirect(request.getContextPath() + "/login");
             return false;
         }
 
-        Usuario usuario = usuarioRepository
-                .findById(usuarioSessao.getId())
-                .orElse(null);
+        Usuario usuario = usuarioRepository.findById(usuarioSessao.getId()).orElse(null);
 
         if (usuario == null) {
             session.invalidate();

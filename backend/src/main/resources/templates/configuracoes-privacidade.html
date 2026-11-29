@@ -4,8 +4,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
     <title>Configurações</title>
 
     <link rel="stylesheet" th:href="@{/css/headerTelas.css}">
@@ -13,8 +13,8 @@
     <link rel="stylesheet" th:href="@{/css/configuracoes.css}">
     <link rel="stylesheet" th:href="@{/css/privacidade.css}">
     <th:block th:replace="~{fragments/headTema :: tema}"></th:block>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 
@@ -27,30 +27,30 @@
     <h1 class="titulo-pagina">Configurações</h1>
 
     <div class="abas-config">
-        <a th:href="@{/configuracoes}" class="aba">
+        <a class="aba" th:href="@{/configuracoes}">
             <span class="material-symbols-outlined">person</span>
             <span class="aba-texto">Conta</span>
         </a>
 
-        <a th:href="@{/configuracoes/notificacoes}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/notificacoes}">
             <span class="material-symbols-outlined">notifications</span>
             <span class="aba-texto">Notificações</span>
         </a>
 
-        <a th:href="@{/configuracoes/preferencias}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/preferencias}">
             <span class="material-symbols-outlined">tune</span>
             <span class="aba-texto">Preferências</span>
         </a>
 
-        <a th:href="@{/configuracoes/dispositivos}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/dispositivos}">
             <span class="material-symbols-outlined">devices</span>
             <span class="aba-texto">Dispositivos</span>
         </a>
-        <a th:href="@{/configuracoes/privacidade}" class="aba ativa">
+        <a class="aba ativa" th:href="@{/configuracoes/privacidade}">
             <span class="material-symbols-outlined">shield</span>
             <span class="aba-texto">Privacidade e Dados</span>
         </a>
-        <a th:href="@{/configuracoes/ajuda}" class="aba">
+        <a class="aba" th:href="@{/configuracoes/ajuda}">
             <span class="material-symbols-outlined">help</span>
             <span class="aba-texto">Ajuda e Suporte</span>
         </a>
@@ -74,7 +74,9 @@
                         <strong>Dados de uso anônimos</strong>
                         <span>Ajuda a melhorar o sistema, sem identificar você.</span>
                     </div>
-                    <input type="checkbox" class="priv-interruptor" id="privUsoAnonimo" th:checked="${configuracao.compartilharDadosUso}">
+                    <input class="priv-interruptor" id="privUsoAnonimo"
+                           th:checked="${configuracao.compartilharDadosUso}"
+                           type="checkbox">
                 </label>
 
                 <label class="priv-linha">
@@ -82,7 +84,9 @@
                         <strong>Recomendações personalizadas</strong>
                         <span>Usa seu histórico de consumo para sugerir formas de economizar.</span>
                     </div>
-                    <input type="checkbox" class="priv-interruptor" id="privRecomendacoes" th:checked="${configuracao.recomendacoesPersonalizadas}">
+                    <input class="priv-interruptor" id="privRecomendacoes"
+                           th:checked="${configuracao.recomendacoesPersonalizadas}"
+                           type="checkbox">
                 </label>
 
                 <label class="priv-linha">
@@ -90,7 +94,9 @@
                         <strong>Comparar com residências semelhantes</strong>
                         <span>Compara seu consumo com a média de casas parecidas, de forma anônima.</span>
                     </div>
-                    <input type="checkbox" class="priv-interruptor" id="privComparativo" th:checked="${configuracao.comparacaoResidencias}">
+                    <input class="priv-interruptor" id="privComparativo"
+                           th:checked="${configuracao.comparacaoResidencias}"
+                           type="checkbox">
                 </label>
 
             </div>
@@ -114,7 +120,7 @@
                         <span>Gera um arquivo com seus dados pessoais, endereço e leituras de consumo.</span>
                     </div>
 
-                    <button type="button" class="priv-btn priv-btn-padrao" id="btnExportarDados">
+                    <button class="priv-btn priv-btn-padrao" id="btnExportarDados" type="button">
                         <span class="material-symbols-outlined">download</span>
                         Exportar
                     </button>
@@ -126,13 +132,13 @@
                         <span>Remove todas as leituras salvas. Esta ação não pode ser desfeita.</span>
                     </div>
 
-                    <button type="button" class="priv-btn priv-btn-perigo" id="btnApagarHistorico">
+                    <button class="priv-btn priv-btn-perigo" id="btnApagarHistorico" type="button">
                         <span class="material-symbols-outlined">delete</span>
                         Apagar histórico
                     </button>
                 </div>
 
-                <p class="priv-retorno" id="privRetorno" hidden></p>
+                <p class="priv-retorno" hidden id="privRetorno"></p>
 
             </div>
 
@@ -149,13 +155,13 @@
 
             <div class="bloco-priv-opcoes">
 
-                <a href="#" class="priv-link">
+                <a class="priv-link" href="#">
                     <span class="material-symbols-outlined">shield</span>
                     Política de privacidade
                     <span class="material-symbols-outlined priv-link-seta">arrow_forward</span>
                 </a>
 
-                <a href="#" class="priv-link">
+                <a class="priv-link" href="#">
                     <span class="material-symbols-outlined">description</span>
                     Termos de uso
                     <span class="material-symbols-outlined priv-link-seta">arrow_forward</span>

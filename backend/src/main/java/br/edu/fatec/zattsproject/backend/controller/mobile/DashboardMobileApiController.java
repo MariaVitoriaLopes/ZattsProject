@@ -6,17 +6,17 @@ import br.edu.fatec.zattsproject.backend.service.ConsumoService;
 import br.edu.fatec.zattsproject.backend.service.DashboardService;
 import br.edu.fatec.zattsproject.backend.service.MqttLeituraService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/mobile/dashboard")
 @RequiredArgsConstructor
 public class DashboardMobileApiController {
-
     private final ConsumoService consumoService;
     private final MqttLeituraService mqttLeituraService;
     private final ConfiguracaoService configuracaoService;
@@ -28,15 +28,13 @@ public class DashboardMobileApiController {
             DashboardDTO dto = consumoService.obterDadosDashboard(usuarioId);
 
             // Recupera a estimativa do mês atual para o card mobile.
-            if (dto.getValorContaEstimadoReais() != null
-                    && !dto.getValorContaEstimadoReais().isEmpty()) {
+            if (dto.getValorContaEstimadoReais() != null &&
+                !dto.getValorContaEstimadoReais().isEmpty()) {
 
                 var ultimoMes = dto.getValorContaEstimadoReais()
-                        .get(dto.getValorContaEstimadoReais().size() - 1);
+                                   .get(dto.getValorContaEstimadoReais().size() - 1);
 
-                dto.setValorContaEstimadoMesReais(
-                        ultimoMes.getValor()
-                );
+                dto.setValorContaEstimadoMesReais(ultimoMes.getValor());
             }
 
             double emMemoria = mqttLeituraService.obterConsumoAcumuladoHoraAtual(usuarioId);
@@ -64,19 +62,15 @@ public class DashboardMobileApiController {
             System.out.println("Usuário solicitado: " + usuarioId);
             System.out.println("Pontos recebidos: " + pontos.size());
 
-            pontos.forEach(p ->
-                    System.out.println(
-                            "Hora: " + p.getHora() +
-                                    " | Consumo: " + p.getConsumoKwh()
-                    )
-            );
+            pontos.forEach(p -> System.out.println(
+                    "Hora: " + p.getHora() + " | Consumo: " + p.getConsumoKwh()));
 
             System.out.println("==================================");
 
             return ResponseEntity.ok(dto);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Erro ao carregar dados Mobile: " + e.getMessage());
+                                 .body("Erro ao carregar dados Mobile: " + e.getMessage());
         }
     }
 }

@@ -1,46 +1,37 @@
-
 package br.edu.fatec.zattsproject.backend.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import br.edu.fatec.zattsproject.backend.model.Alerta;
 import br.edu.fatec.zattsproject.backend.repository.AlertaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class AlertaService {
-
     private final AlertaRepository repository;
 
     public ResultadoAlerta cadastrar(Alerta alerta) {
 
-        if (alerta == null
-                || alerta.getUsuarioId() == null
-                || alerta.getUsuarioId().isBlank()
-                || alerta.getNome() == null
-                || alerta.getNome().isBlank()
-                || alerta.getTipo() == null
-                || alerta.getTipo().isBlank()) {
+        if (alerta == null || alerta.getUsuarioId() == null || alerta.getUsuarioId().isBlank() ||
+            alerta.getNome() == null || alerta.getNome().isBlank() || alerta.getTipo() == null ||
+            alerta.getTipo().isBlank()) {
 
             return ResultadoAlerta.CAMPOS_OBRIGATORIOS;
         }
 
-        if (alerta.getPercentualLimite() == null
-                && alerta.getValorLimite() == null) {
+        if (alerta.getPercentualLimite() == null && alerta.getValorLimite() == null) {
 
             return ResultadoAlerta.LIMITE_INVALIDO;
         }
 
-        if ((alerta.getPercentualLimite() != null
-                && (!Double.isFinite(alerta.getPercentualLimite())
-                || alerta.getPercentualLimite() <= 0))
-                || (alerta.getValorLimite() != null
-                && (!Double.isFinite(alerta.getValorLimite())
-                || alerta.getValorLimite() <= 0))) {
+        if ((alerta.getPercentualLimite() != null &&
+             (!Double.isFinite(alerta.getPercentualLimite()) ||
+              alerta.getPercentualLimite() <= 0)) || (alerta.getValorLimite() != null &&
+                                                      (!Double.isFinite(alerta.getValorLimite()) ||
+                                                       alerta.getValorLimite() <= 0))) {
 
             return ResultadoAlerta.LIMITE_INVALIDO;
         }
@@ -71,13 +62,9 @@ public class AlertaService {
         return repository.findByIdAndUsuarioId(id, usuarioId);
     }
 
-    public ResultadoAlerta atualizar(
-            String id,
-            String usuarioId,
-            Alerta dados) {
+    public ResultadoAlerta atualizar(String id, String usuarioId, Alerta dados) {
 
-        Optional<Alerta> alertaOpt =
-                repository.findByIdAndUsuarioId(id, usuarioId);
+        Optional<Alerta> alertaOpt = repository.findByIdAndUsuarioId(id, usuarioId);
 
         if (alertaOpt.isEmpty()) {
             return ResultadoAlerta.NAO_ENCONTRADO;
@@ -143,14 +130,12 @@ public class AlertaService {
             alerta.setRepetir(dados.getRepetir());
         }
 
-        if ((alerta.getPercentualLimite() == null
-                && alerta.getValorLimite() == null)
-                || (alerta.getPercentualLimite() != null
-                && (!Double.isFinite(alerta.getPercentualLimite())
-                || alerta.getPercentualLimite() <= 0))
-                || (alerta.getValorLimite() != null
-                && (!Double.isFinite(alerta.getValorLimite())
-                || alerta.getValorLimite() <= 0))) {
+        if ((alerta.getPercentualLimite() == null && alerta.getValorLimite() == null) ||
+            (alerta.getPercentualLimite() != null &&
+             (!Double.isFinite(alerta.getPercentualLimite()) ||
+              alerta.getPercentualLimite() <= 0)) || (alerta.getValorLimite() != null &&
+                                                      (!Double.isFinite(alerta.getValorLimite()) ||
+                                                       alerta.getValorLimite() <= 0))) {
 
             return ResultadoAlerta.LIMITE_INVALIDO;
         }
@@ -162,13 +147,9 @@ public class AlertaService {
         return ResultadoAlerta.SUCESSO;
     }
 
-    public ResultadoAlerta ativar(
-            String id,
-            String usuarioId,
-            boolean ativo) {
+    public ResultadoAlerta ativar(String id, String usuarioId, boolean ativo) {
 
-        Optional<Alerta> alertaOpt =
-                repository.findByIdAndUsuarioId(id, usuarioId);
+        Optional<Alerta> alertaOpt = repository.findByIdAndUsuarioId(id, usuarioId);
 
         if (alertaOpt.isEmpty()) {
             return ResultadoAlerta.NAO_ENCONTRADO;
@@ -176,8 +157,7 @@ public class AlertaService {
 
         Alerta alerta = alertaOpt.get();
 
-        boolean estavaAtivo =
-                Boolean.TRUE.equals(alerta.getAtivo());
+        boolean estavaAtivo = Boolean.TRUE.equals(alerta.getAtivo());
 
         alerta.setAtivo(ativo);
 
@@ -194,8 +174,7 @@ public class AlertaService {
 
     public ResultadoAlerta excluir(String id, String usuarioId) {
 
-        Optional<Alerta> alertaOpt =
-                repository.findByIdAndUsuarioId(id, usuarioId);
+        Optional<Alerta> alertaOpt = repository.findByIdAndUsuarioId(id, usuarioId);
 
         if (alertaOpt.isEmpty()) {
             return ResultadoAlerta.NAO_ENCONTRADO;
@@ -207,9 +186,6 @@ public class AlertaService {
     }
 
     public enum ResultadoAlerta {
-        SUCESSO,
-        CAMPOS_OBRIGATORIOS,
-        LIMITE_INVALIDO,
-        NAO_ENCONTRADO
+        SUCESSO, CAMPOS_OBRIGATORIOS, LIMITE_INVALIDO, NAO_ENCONTRADO
     }
 }

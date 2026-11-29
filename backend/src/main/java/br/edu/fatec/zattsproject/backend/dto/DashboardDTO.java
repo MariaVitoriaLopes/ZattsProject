@@ -1,18 +1,16 @@
 package br.edu.fatec.zattsproject.backend.dto;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.util.List;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class DashboardDTO {
-
     private Double consumoTotalDiarioKwh;
     private Double variacaoDiariaPorcentagem;
     private Double custoDiarioReais;
@@ -23,13 +21,11 @@ public class DashboardDTO {
     private String statusEstimativaConta;
     private Boolean estaDentroDaMeta;
     private String mensagemStatusMeta;
-
     // Listas dos 3 Gráficos do Figma
     private List<PontoGraficoMinuto> consumoTempoReal;    // Gráfico 1: Minuto a Minuto (Linha)
     private List<PontoGraficoHora> consumoDiarioHoras;     // Gráfico 2: Hora a Hora (Barras)
     private List<PontoGraficoMes> resumoComparativoKwh;   // Histórico Mensal em kWh
     private List<PontoGraficoMes> valorContaEstimadoReais; // Gráfico 3: Histórico Mensal em R$ (Barras)
-
     private Double metaConsumoMensalAtualKwh;
     private Double metaConsumoMensalLimiteKwh;
 
