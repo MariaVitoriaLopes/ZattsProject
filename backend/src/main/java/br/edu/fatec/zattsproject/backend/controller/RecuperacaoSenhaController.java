@@ -63,7 +63,8 @@ public class RecuperacaoSenhaController {
         }
 
         redirect.addFlashAttribute("erro",
-                resultado == RecuperacaoSenhaService.ResultadoRedefinicao.SENHAS_DIFERENTES ?
+                resultado ==
+                        RecuperacaoSenhaService.ResultadoRedefinicao.SENHAS_DIFERENTES ?
                         "As senhas não coincidem." :
                         "A senha não atende aos requisitos de segurança.");
 

@@ -1,8 +1,8 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.util.Optional;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

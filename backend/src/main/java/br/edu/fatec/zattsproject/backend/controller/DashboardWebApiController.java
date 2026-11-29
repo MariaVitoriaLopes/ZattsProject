@@ -1,8 +1,5 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
-import java.time.YearMonth;
-import java.time.ZoneId;
-import java.util.List;
 import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
@@ -10,6 +7,9 @@ import br.edu.fatec.zattsproject.backend.service.ConsumoService;
 import br.edu.fatec.zattsproject.backend.service.MqttLeituraService;
 import br.edu.fatec.zattsproject.backend.service.SseService;
 import jakarta.servlet.http.HttpSession;
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

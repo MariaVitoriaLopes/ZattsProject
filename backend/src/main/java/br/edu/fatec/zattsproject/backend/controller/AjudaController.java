@@ -1,10 +1,10 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.AjudaService;
 import br.edu.fatec.zattsproject.backend.service.AjudaService.ResultadoAjuda;
 import jakarta.servlet.http.HttpSession;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,8 +32,12 @@ public class AjudaController {
 
             case SUCESSO -> ResponseEntity.ok(Map.of("mensagem", "Mensagem enviada com sucesso."));
 
-            case USUARIO_NAO_AUTENTICADO -> ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                                                          .body(Map.of("erro", "Sua sessão expirou. Faça login novamente."));
+            case USUARIO_NAO_AUTENTICADO -> ResponseEntity
+                                            .status(HttpStatus.UNAUTHORIZED)
+                                            .body(Map.of(
+                                                    "erro",
+                                                    "Sua sessão expirou. Faça login novamente."
+                                            ));
 
             case ASSUNTO_INVALIDO -> ResponseEntity.badRequest()
                                                    .body(Map.of("erro", "Selecione um assunto válido."));
@@ -42,10 +46,16 @@ public class AjudaController {
                     ResponseEntity.badRequest().body(Map.of("erro", "Informe uma mensagem."));
 
             case MENSAGEM_MUITO_LONGA -> ResponseEntity.badRequest()
-                                                       .body(Map.of("erro", "A mensagem deve ter no máximo 1000 caracteres."));
+                                                       .body(Map.of(
+                                                               "erro",
+                                                               "A mensagem deve ter no máximo 1000 caracteres."
+                                                       ));
 
             case ERRO_ENVIO -> ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                                             .body(Map.of("erro", "Não foi possível enviar sua mensagem. Tente novamente."));
+                                             .body(Map.of(
+                                                     "erro",
+                                                     "Não foi possível enviar sua mensagem. Tente novamente."
+                                             ));
         };
     }
 }

@@ -1,11 +1,11 @@
 package br.edu.fatec.zattsproject.backend.controller.mobile;
 
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Alerta;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.AlertaService;
 import br.edu.fatec.zattsproject.backend.service.AlertaService.ResultadoAlerta;
 import jakarta.servlet.http.HttpSession;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

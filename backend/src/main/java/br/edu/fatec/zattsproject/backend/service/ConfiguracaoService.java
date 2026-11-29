@@ -1,8 +1,8 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.math.BigDecimal;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
 import br.edu.fatec.zattsproject.backend.repository.ConfiguracaoRepository;
+import java.math.BigDecimal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

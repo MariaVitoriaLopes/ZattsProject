@@ -1,5 +1,11 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
+import br.edu.fatec.zattsproject.backend.model.Configuracao;
+import br.edu.fatec.zattsproject.backend.model.Consumo;
+import br.edu.fatec.zattsproject.backend.repository.ConfiguracaoRepository;
+import br.edu.fatec.zattsproject.backend.repository.ConsumoRepository;
+import br.edu.fatec.zattsproject.backend.service.CalculadoraTarifaService.BandeiraTarifaria;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.ZoneId;
@@ -9,12 +15,6 @@ import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
-import br.edu.fatec.zattsproject.backend.model.Configuracao;
-import br.edu.fatec.zattsproject.backend.model.Consumo;
-import br.edu.fatec.zattsproject.backend.repository.ConfiguracaoRepository;
-import br.edu.fatec.zattsproject.backend.repository.ConsumoRepository;
-import br.edu.fatec.zattsproject.backend.service.CalculadoraTarifaService.BandeiraTarifaria;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

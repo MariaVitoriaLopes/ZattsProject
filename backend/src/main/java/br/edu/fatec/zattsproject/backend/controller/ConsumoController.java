@@ -1,15 +1,15 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
-import java.time.LocalDate;
-import java.time.YearMonth;
-import java.util.List;
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.dto.ConsumoDiarioDTO;
 import br.edu.fatec.zattsproject.backend.model.Consumo;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.ConsumoService;
 import br.edu.fatec.zattsproject.backend.service.SseService;
 import jakarta.servlet.http.HttpSession;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.MediaType;

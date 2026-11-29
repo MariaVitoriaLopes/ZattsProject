@@ -1,8 +1,8 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.util.List;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;

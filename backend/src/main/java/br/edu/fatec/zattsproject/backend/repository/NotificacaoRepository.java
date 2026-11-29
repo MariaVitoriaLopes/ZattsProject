@@ -1,8 +1,8 @@
 package br.edu.fatec.zattsproject.backend.repository;
 
+import br.edu.fatec.zattsproject.backend.model.Notificacao;
 import java.util.List;
 import java.util.Optional;
-import br.edu.fatec.zattsproject.backend.model.Notificacao;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;

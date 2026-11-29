@@ -1,7 +1,7 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

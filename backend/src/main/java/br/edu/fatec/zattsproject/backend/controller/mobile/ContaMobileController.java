@@ -1,13 +1,13 @@
 package br.edu.fatec.zattsproject.backend.controller.mobile;
 
-import java.util.HashMap;
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import java.util.HashMap;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

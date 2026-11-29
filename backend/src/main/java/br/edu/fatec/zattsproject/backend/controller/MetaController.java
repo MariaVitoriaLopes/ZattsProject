@@ -1,9 +1,9 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
-import java.math.BigDecimal;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
 import jakarta.servlet.http.HttpSession;
+import java.math.BigDecimal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;

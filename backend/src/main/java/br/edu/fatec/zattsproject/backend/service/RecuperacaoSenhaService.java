@@ -1,5 +1,9 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import br.edu.fatec.zattsproject.backend.model.RecuperacaoSenha;
+import br.edu.fatec.zattsproject.backend.model.Usuario;
+import br.edu.fatec.zattsproject.backend.repository.RecuperacaoSenhaRepository;
+import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -7,10 +11,6 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Base64;
 import java.util.HexFormat;
-import br.edu.fatec.zattsproject.backend.model.RecuperacaoSenha;
-import br.edu.fatec.zattsproject.backend.model.Usuario;
-import br.edu.fatec.zattsproject.backend.repository.RecuperacaoSenhaRepository;
-import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

@@ -1,8 +1,8 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
-import java.util.List;
 import br.edu.fatec.zattsproject.backend.model.Previsao;
 import br.edu.fatec.zattsproject.backend.service.PrevisaoService;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

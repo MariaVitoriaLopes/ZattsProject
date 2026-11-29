@@ -1,9 +1,9 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import br.edu.fatec.zattsproject.backend.model.Consumo;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import br.edu.fatec.zattsproject.backend.model.Consumo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;

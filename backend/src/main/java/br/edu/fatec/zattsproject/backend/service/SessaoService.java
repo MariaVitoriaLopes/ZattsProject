@@ -1,17 +1,17 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import br.edu.fatec.zattsproject.backend.dto.SessaoDTO;
+import br.edu.fatec.zattsproject.backend.model.Sessao;
+import br.edu.fatec.zattsproject.backend.repository.SessaoRepository;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import jakarta.annotation.PostConstruct;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import br.edu.fatec.zattsproject.backend.dto.SessaoDTO;
-import br.edu.fatec.zattsproject.backend.model.Sessao;
-import br.edu.fatec.zattsproject.backend.repository.SessaoRepository;
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;

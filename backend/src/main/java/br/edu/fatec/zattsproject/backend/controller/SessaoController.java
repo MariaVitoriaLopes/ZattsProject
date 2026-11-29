@@ -1,12 +1,12 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
 import br.edu.fatec.zattsproject.backend.model.Sessao;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.SessaoService;
 import jakarta.servlet.http.HttpSession;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

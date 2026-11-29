@@ -1,7 +1,7 @@
 package br.edu.fatec.zattsproject.backend.config;
 
-import java.util.UUID;
 import br.edu.fatec.zattsproject.backend.service.MqttLeituraService;
+import java.util.UUID;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

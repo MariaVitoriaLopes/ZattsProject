@@ -1,8 +1,5 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.time.*;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
 import br.edu.fatec.zattsproject.backend.dto.ConsumoDiarioDTO;
 import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
@@ -10,6 +7,9 @@ import br.edu.fatec.zattsproject.backend.model.Consumo;
 import br.edu.fatec.zattsproject.backend.model.ConsumoRealtime;
 import br.edu.fatec.zattsproject.backend.repository.ConsumoRealtimeRepository;
 import br.edu.fatec.zattsproject.backend.repository.ConsumoRepository;
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -192,15 +192,16 @@ public class ConsumoService {
                     consumoPorHora.merge(chaveHora, kwh, Double::sum);
                 }
             }
-            List<DashboardDTO.PontoGraficoHora> listaOrdenada = new ArrayList<>(consumoPorHora.entrySet()
-                                                                                              .stream()
-                                                                                              .map(entry -> {
-                                                                                                  DashboardDTO.PontoGraficoHora p = new DashboardDTO.PontoGraficoHora();
-                                                                                                  p.setHora(entry.getKey());
-                                                                                                  p.setConsumoKwh(arredondar(entry.getValue(), 3));
-                                                                                                  return p;
-                                                                                              })
-                                                                                              .toList());
+            List<DashboardDTO.PontoGraficoHora> listaOrdenada =
+                    new ArrayList<>(consumoPorHora.entrySet()
+                                                  .stream()
+                                                  .map(entry -> {
+                                                      DashboardDTO.PontoGraficoHora p = new DashboardDTO.PontoGraficoHora();
+                                                      p.setHora(entry.getKey());
+                                                      p.setConsumoKwh(arredondar(entry.getValue(), 3));
+                                                      return p;
+                                                  })
+                                                  .toList());
             Collections.reverse(listaOrdenada);
             if (listaOrdenada.size() > 10) {
                 listaOrdenada = listaOrdenada.subList(

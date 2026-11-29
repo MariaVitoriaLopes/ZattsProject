@@ -1,10 +1,10 @@
 package br.edu.fatec.zattsproject.backend.service;
 
+import br.edu.fatec.zattsproject.backend.model.Alerta;
+import br.edu.fatec.zattsproject.backend.repository.AlertaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-import br.edu.fatec.zattsproject.backend.model.Alerta;
-import br.edu.fatec.zattsproject.backend.repository.AlertaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,8 +15,11 @@ public class AlertaService {
 
     public ResultadoAlerta cadastrar(Alerta alerta) {
 
-        if (alerta == null || alerta.getUsuarioId() == null || alerta.getUsuarioId().isBlank() ||
-            alerta.getNome() == null || alerta.getNome().isBlank() || alerta.getTipo() == null ||
+        if (alerta == null ||
+            alerta.getUsuarioId() == null ||
+            alerta.getUsuarioId().isBlank() ||
+            alerta.getNome() == null ||
+            alerta.getNome().isBlank() || alerta.getTipo() == null ||
             alerta.getTipo().isBlank()) {
 
             return ResultadoAlerta.CAMPOS_OBRIGATORIOS;

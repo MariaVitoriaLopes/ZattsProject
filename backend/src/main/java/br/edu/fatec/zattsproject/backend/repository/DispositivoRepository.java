@@ -1,8 +1,8 @@
 package br.edu.fatec.zattsproject.backend.repository;
 
+import br.edu.fatec.zattsproject.backend.model.Dispositivo;
 import java.util.List;
 import java.util.Optional;
-import br.edu.fatec.zattsproject.backend.model.Dispositivo;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 

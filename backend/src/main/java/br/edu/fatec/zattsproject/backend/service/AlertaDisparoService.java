@@ -1,13 +1,13 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
 import br.edu.fatec.zattsproject.backend.model.*;
 import br.edu.fatec.zattsproject.backend.repository.AlertaRepository;
 import br.edu.fatec.zattsproject.backend.repository.ConsumoRepository;
 import br.edu.fatec.zattsproject.backend.repository.UsuarioRepository;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

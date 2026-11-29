@@ -1,9 +1,9 @@
 package br.edu.fatec.zattsproject.backend.controller.mobile;
 
-import java.math.BigDecimal;
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
+import java.math.BigDecimal;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

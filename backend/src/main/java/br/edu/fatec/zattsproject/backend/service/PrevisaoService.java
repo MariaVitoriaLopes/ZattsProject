@@ -1,8 +1,8 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.util.List;
 import br.edu.fatec.zattsproject.backend.model.Previsao;
 import br.edu.fatec.zattsproject.backend.repository.PrevisaoRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

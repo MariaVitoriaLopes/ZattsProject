@@ -17,12 +17,26 @@ public class WebConfig implements WebMvcConfigurer {
 
         // Verifica se o usuário está logado
         registry.addInterceptor(loginInterceptor)
-                .addPathPatterns("/home", "/historico", "/alertas", "/notificacoes", "/configuracoes", "/configuracoes/**", "/questionario", "/questionario/**", "/api/mobile/**")
+                .addPathPatterns("/home",
+                                "/historico",
+                                "/alertas",
+                                "/notificacoes",
+                                "/configuracoes",
+                                "/configuracoes/**",
+                                "/questionario",
+                                "/questionario/**",
+                                "/api/mobile/**"
+                )
                 .excludePathPatterns("/api/mobile/auth/login", "/api/mobile/auth/cadastro");
 
         // Verifica se o usuário já respondeu ao questionário
         registry.addInterceptor(questionarioInterceptor)
-                .addPathPatterns("/home", "/historico", "/alertas", "/notificacoes", "/configuracoes", "/configuracoes/**");
+                .addPathPatterns("/home",
+                                "/historico",
+                                "/alertas",
+                                "/notificacoes",
+                                "/configuracoes",
+                                "/configuracoes/**");
     }
 
     // Adicionado para suportar CORS no deploy (Web + Android HTTPS)

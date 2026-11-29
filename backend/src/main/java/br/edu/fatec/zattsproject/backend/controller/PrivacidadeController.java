@@ -1,11 +1,11 @@
 package br.edu.fatec.zattsproject.backend.controller;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.model.Usuario;
 import br.edu.fatec.zattsproject.backend.service.ConfiguracaoService;
 import br.edu.fatec.zattsproject.backend.service.ConsumoService;
 import jakarta.servlet.http.HttpSession;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;

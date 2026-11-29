@@ -1,11 +1,11 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
 import br.edu.fatec.zattsproject.backend.model.Configuracao;
 import br.edu.fatec.zattsproject.backend.model.Notificacao;
 import br.edu.fatec.zattsproject.backend.repository.NotificacaoRepository;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

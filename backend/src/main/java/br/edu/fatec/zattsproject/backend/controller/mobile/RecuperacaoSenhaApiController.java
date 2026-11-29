@@ -1,7 +1,7 @@
 package br.edu.fatec.zattsproject.backend.controller.mobile;
 
-import java.util.Map;
 import br.edu.fatec.zattsproject.backend.service.RecuperacaoSenhaService;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

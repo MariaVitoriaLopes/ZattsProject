@@ -1,12 +1,5 @@
 package br.edu.fatec.zattsproject.backend.service;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
-import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
 import br.edu.fatec.zattsproject.backend.dto.DashboardDTO;
 import br.edu.fatec.zattsproject.backend.model.Consumo;
 import br.edu.fatec.zattsproject.backend.model.ConsumoRealtime;
@@ -14,6 +7,13 @@ import br.edu.fatec.zattsproject.backend.model.Dispositivo;
 import br.edu.fatec.zattsproject.backend.repository.ConsumoRealtimeRepository;
 import br.edu.fatec.zattsproject.backend.repository.DispositivoRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Lazy;
@@ -57,18 +57,23 @@ public class MqttLeituraService {
             String chaveIsolamento =
                     (dispositivoId != null && !dispositivoId.isBlank()) ? dispositivoId : usuarioId;
 
-            String horaMinutoAtualStr = consumoInstantaneo.getDataHora()
-                                                          .format(DateTimeFormatter.ofPattern("HH:mm"));
+            String horaMinutoAtualStr = consumoInstantaneo
+                                        .getDataHora()
+                                        .format(DateTimeFormatter.ofPattern("HH:mm"));
             double valKwh = valorPositivoOuZero(consumoInstantaneo.getConsumoKwh());
 
             // 1. GRAVAÇÃO MINUTO A MINUTO (Salva em consumo_realtime na troca de minuto)
             LocalDateTime minutoAtualTruncado = consumoInstantaneo.getDataHora()
                                                                   .truncatedTo(ChronoUnit.MINUTES);
 
-            bufferMinutoRealtime.compute(chaveIsolamento, (chave, acMinuto) -> {
+            bufferMinutoRealtime.compute(chaveIsolamento, (chave, acMinuto) ->
+            {
                 if (acMinuto != null && !acMinuto.minutoChave.equals(minutoAtualTruncado)) {
                     double consumoMinuto = Math.round(acMinuto.somaKwh * 100000.0) / 100000.0;
-                    consumoService.salvarRealtimeMinuto(acMinuto.usuarioId, acMinuto.dispositivoId, consumoMinuto, acMinuto.minutoChave);
+                    consumoService.salvarRealtimeMinuto(acMinuto.usuarioId,
+                                                        acMinuto.dispositivoId,
+                                                        consumoMinuto,
+                                                        acMinuto.minutoChave);
                     acMinuto = null;
                 }
 
