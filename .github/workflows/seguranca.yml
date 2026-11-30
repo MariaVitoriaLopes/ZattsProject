@@ -43,6 +43,7 @@ jobs:
         run: |
           bash ./mvnw -B org.owasp:dependency-check-maven:13.0.0:check \
             -DnvdApiKeyEnvironmentVariable=NVD_API_KEY \
+            -DsuppressionFiles=dependency-check-suppressions.xml \
             -DfailBuildOnCVSS=7.0 \
             -Dformat=HTML
 
