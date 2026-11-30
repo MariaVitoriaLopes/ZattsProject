@@ -10,9 +10,8 @@ on:
     branches:
       - tests
 
-  workflow_dispatch:
-
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read

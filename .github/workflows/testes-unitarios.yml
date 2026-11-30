@@ -3,8 +3,11 @@ name: Testes Unitarios
 on:
   push:
     branches:
+      - tests-build-seguranca
+      - tests
       - tests-unitarios
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
