@@ -36,21 +36,21 @@ jobs:
       - name: Verificar versao do Java
         run: java -version
 
-      - name: Analisar vulnerabilidades das dependencias
-        working-directory: backend
-        env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-        run: |
-          bash ./mvnw -B org.owasp:dependency-check-maven:13.0.0:check \
-            -DnvdApiKeyEnvironmentVariable=NVD_API_KEY \
-            -DsuppressionFiles=dependency-check-suppressions.xml \
-            -DfailBuildOnCVSS=7.0 \
-            -Dformat=HTML
+      - name: Analisar vulnerabilidades com Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: backend
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          format: json
+          output: trivy-results.json
+          exit-code: '1'
 
       - name: Publicar relatorio de seguranca
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: relatorio-vulnerabilidades-owasp
-          path: backend/target/dependency-check-report.html
+          name: relatorio-vulnerabilidades-trivy
+          path: trivy-results.json
           if-no-files-found: warn
