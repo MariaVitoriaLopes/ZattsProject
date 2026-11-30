@@ -3,7 +3,7 @@ name: Avaliacao de Vulnerabilidades
 on:
   push:
     branches:
-      - tests-build-segurança
+      - tests-build-seguranca
       - tests
 
   pull_request:
