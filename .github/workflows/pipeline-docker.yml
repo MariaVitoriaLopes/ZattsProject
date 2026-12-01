@@ -72,3 +72,21 @@ jobs:
           tags: |
             mariaclarascm/zattsproject:latest
             mariaclarascm/zattsproject:${{ github.sha }}
+
+      - name: Deploy em produção no Northflank
+        env:
+          NORTHFLANK_API_TOKEN: ${{ secrets.NORTHFLANK_API_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url "https://api.northflank.com/v1/projects/default/services/z atts-backend/deployment" \
+            --header "Authorization: Bearer ${NORTHFLANK_API_TOKEN}" \
+            --header "Content-Type: application/json" \
+            --data '{
+              "external": {
+                "imagePath": "mariaclarascm/zattsproject:${{ github.sha }}"
+              },
+              "docker": {
+                "configType": "default"
+              }
+            }'
