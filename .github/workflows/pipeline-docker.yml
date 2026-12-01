@@ -77,10 +77,15 @@ jobs:
         env:
           NORTHFLANK_API_TOKEN: ${{ secrets.NORTHFLANK_API_TOKEN }}
         run: |
+          if [ -z "$NORTHFLANK_API_TOKEN" ]; then
+            echo "Token não foi encontrado!"
+            exit 1
+          fi
+
           curl --fail-with-body --silent --show-error \
-            --request POST \
-            --url "https://api.northflank.com/v1/projects/default/services/zatts-backend/deployment" \
-            --header "Authorization: Bearer ${NORTHFLANK_API_TOKEN}" \
+            --request GET \
+            --url "https://api.northflank.com/v1/projects/default" \
+            --header "Authorization: Bearer ${NORTHFLANK_API_TOKEN}"
             --header "Content-Type: application/json" \
             --data '{
               "external": {
