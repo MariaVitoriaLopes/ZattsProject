@@ -6,10 +6,6 @@ on:
       - tests-build-seguranca
       - tests
 
-  pull_request:
-    branches:
-      - tests
-
   workflow_call:
   workflow_dispatch:
 

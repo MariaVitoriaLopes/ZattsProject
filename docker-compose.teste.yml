@@ -1,6 +1,6 @@
 services:
   zatts_backend_teste:
-    build: .
+    image: mariaclarascm/zattsproject:latest
     container_name: zatts_backend_teste
     ports:
       - "8082:8081"

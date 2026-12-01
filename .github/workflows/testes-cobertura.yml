@@ -1,10 +1,6 @@
 name: Testes de Cobertura
 
 on:
-  push:
-    branches:
-      - tests-build-seguranca
-      - tests
   workflow_call:
   workflow_dispatch:
 

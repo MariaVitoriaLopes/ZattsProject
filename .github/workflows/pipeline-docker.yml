@@ -1,0 +1,74 @@
+name: Pipeline CI-CD Zatts
+
+on:
+  push:
+    branches:
+      - tests-build-seguranca
+      - tests
+
+  pull_request:
+    branches:
+      - tests
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+    name: Build da aplicação
+    uses: ./.github/workflows/build.yml
+
+  lint:
+    name: Teste Lint
+    uses: ./.github/workflows/testes-lint.yml
+
+  testes:
+    name: Testes unitários
+    uses: ./.github/workflows/testes-unitarios.yml
+
+  cobertura:
+    name: Cobertura
+    uses: ./.github/workflows/testes-cobertura.yml
+
+  seguranca:
+    name: Segurança Trivy
+    uses: ./.github/workflows/seguranca.yml
+
+  publicar:
+    name: Publicar imagem Docker
+    needs:
+      - build
+      - lint
+      - testes
+      - cobertura
+      - seguranca
+
+    if: github.event_name == 'push'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v6
+
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login no Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Construir e publicar imagem
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: |
+            mariaclarascm/zattsproject:latest
+            mariaclarascm/zattsproject:${{ github.sha }}
