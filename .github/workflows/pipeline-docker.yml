@@ -85,7 +85,7 @@ jobs:
           curl --fail-with-body --silent --show-error \
             --request GET \
             --url "https://api.northflank.com/v1/projects/default" \
-            --header "Authorization: Bearer ${NORTHFLANK_API_TOKEN}"
+            --header "Authorization: Bearer ${NORTHFLANK_API_TOKEN}" \
             --header "Content-Type: application/json" \
             --data '{
               "external": {
