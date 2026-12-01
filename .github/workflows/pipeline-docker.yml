@@ -79,7 +79,7 @@ jobs:
         run: |
           curl --fail-with-body --silent --show-error \
             --request POST \
-            --url "https://api.northflank.com/v1/projects/default/services/z atts-backend/deployment" \
+            --url "https://api.northflank.com/v1/projects/default/services/zatts-backend/deployment" \
             --header "Authorization: Bearer ${NORTHFLANK_API_TOKEN}" \
             --header "Content-Type: application/json" \
             --data '{
